@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb4eab4ee6eccf4daba8c10e87f1bad, type: 3}
+  m_Name: Journey_03_Earth
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.Journey.OrbitalJourneyDestination
+  planetDefinition: {fileID: 11400000, guid: e2d11a747ee994e4bb2512e624593ebb, type: 2}
+  destinationId: earth
+  journeyTitleVietnamese: "H\xE0nh tr\xECnh t\u1EDBi Tr\xE1i \u0110\u1EA5t"
+  arrivalIntroVietnamese: "Tr\xE1i \u0110\u1EA5t n\u1EB1m \u1EDF kho\u1EA3ng c\xE1ch
+    149,60 tri\u1EC7u km (1,00 AU) trong 'v\xF9ng \u1EDF \u0111\u01B0\u1EE3c', n\u01A1i
+    nhi\u1EC7t \u0111\u1ED9 cho ph\xE9p n\u01B0\u1EDBc t\u1ED3n t\u1EA1i b\u1EC1n
+    v\u1EEFng \u1EDF th\u1EC3 l\u1ECFng tr\xEAn kho\u1EA3ng 70% b\u1EC1 m\u1EB7t."
+  alternatePlanetMaterial: {fileID: 0}
+  hasCloudLayer: 1
+  basePlanetDiameterMeters: 1.48
+  saturnRingDiameterMeters: 2.65
+  optionalPropPrefab: {fileID: 7657897004089033522, guid: 05935ae340ddbb74baca6f3a1dbd262a, type: 3}
+  propId: iss
+  propCaptionVietnamese: "Tr\u1EA1m V\u0169 tr\u1EE5 Qu\u1ED1c t\u1EBF (ISS)"
+  propNormalizedSizeMeters: 0.78
+  companionMoons:
+  - moonNameVietnamese: "M\u1EB7t Tr\u0103ng"
+    moonMaterial: {fileID: 2100000, guid: e1dc4c715b26da541ab6e798e317521b, type: 2}
+    offsetFromEye: {x: -1.12, y: 0.68, z: 2.95}
+    diameterMeters: 0.28
+    spinDegPerSec: 8
+    orbitAroundPlanet: 1
+    orbitSemiMajorAxisMeters: 1.58
+    orbitEccentricity: 0.32
+    orbitPlaneEulerAngles: {x: -30, y: 180, z: -20}
+    orbitStartAngleDegrees: 35
+    orbitAngularSpeedDegPerSec: 26
+  viewpoints:
+  - viewpointType: 0
+    viewpointId: earth_overview
+    titleVietnamese: "H\xE0nh tinh Xanh v\u1EDBi \u0111\u1EA1i d\u01B0\u01A1ng l\u1ECFng"
+    topicBadgeVietnamese: "TO\xC0N C\u1EA2NH"
+    summaryVietnamese: "Tr\xE1i \u0110\u1EA5t n\u1EB1m \u1EDF kho\u1EA3ng c\xE1ch
+      149,60 tri\u1EC7u km (1,00 AU) trong 'v\xF9ng \u1EDF \u0111\u01B0\u1EE3c',
+      n\u01A1i nhi\u1EC7t \u0111\u1ED9 cho ph\xE9p n\u01B0\u1EDBc t\u1ED3n t\u1EA1i
+      b\u1EC1n v\u1EEFng \u1EDF th\u1EC3 l\u1ECFng tr\xEAn kho\u1EA3ng 70% b\u1EC1
+      m\u1EB7t."
+    subtitleLinesVietnamese:
+    - "\u0110\xE2y l\xE0 Tr\xE1i \u0110\u1EA5t \u2014 ng\xF4i nh\xE0 chung c\u1EE7a
+      nh\xE2n lo\u1EA1i v\u1EDBi M\u1EB7t Tr\u0103ng chuy\u1EC3n \u0111\u1ED9ng theo
+      qu\u1EF9 \u0111\u1EA1o elip bao quanh."
+    - "B\u1EA1n c\xF3 th\u1EC3 chuy\u1EC3n \u0111\u1ED5i ch\u1EBF \u0111\u1ED9 Ban
+      ng\xE0y (Daymap) / Ban \u0111\xEAm (Nightmap) \u1EDF n\xFAt ph\xEDa tr\xEAn
+      b\u1EA3ng."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.44, z: 3.35}
+    planetLocalEulerAngles: {x: 0, y: 190, z: 0}
+    dioramaScaleMultiplier: 1
+    showCloudsLayer: 1
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 1
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 1
+    viewpointId: earth_feature
+    titleVietnamese: "Kh\xED quy\u1EC3n gi\xE0u oxy v\xE0 t\u1EEB tr\u01B0\u1EDDng
+      che ch\u1EAFn"
+    topicBadgeVietnamese: "\u0110\u1EB6C \u0110I\u1EC2M N\u1ED4I B\u1EACT"
+    summaryVietnamese: "Kh\xED quy\u1EC3n g\u1ED3m 78% nit\u01A1, 21% oxy k\u1EBFt
+      h\u1EE3p c\xF9ng t\u1EEB tr\u01B0\u1EDDng sinh ra t\u1EEB l\xF5i Tr\xE1i \u0110\u1EA5t
+      gi\xFAp ch\u1EAFn gi\xF3 M\u1EB7t Tr\u1EDDi v\xE0 duy tr\xEC \u0111i\u1EC1u
+      ki\u1EC7n s\u1ED1ng \u1ED5n \u0111\u1ECBnh."
+    subtitleLinesVietnamese:
+    - "\u0110\u1ED9 nghi\xEAng tr\u1EE5c 23,4\xB0 gi\xFAp Tr\xE1i \u0110\u1EA5t c\xF3
+      b\u1ED1n m\xF9a xu\xE2n, h\u1EA1, thu, \u0111\xF4ng r\xF5 r\u1EC7t m\u1ED7i
+      chu k\u1EF3 365,2 ng\xE0y."
+    - "T\u1EA7ng kh\xED quy\u1EC3n m\u1ECFng b\u1EA3o v\u1EC7 b\u1EC1 m\u1EB7t kh\u1ECFi
+      ph\u1EA7n l\u1EDBn thi\xEAn th\u1EA1ch nh\u1ECF v\xE0 b\u1EE9c x\u1EA1 c\u1EF1c
+      t\xEDm."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.4, z: 2.74}
+    planetLocalEulerAngles: {x: 8, y: 275, z: 0}
+    dioramaScaleMultiplier: 1.08
+    showCloudsLayer: 1
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 2
+    viewpointId: earth_science
+    titleVietnamese: "M\u1EB7t Tr\u0103ng v\xE0 Tr\u1EA1m V\u0169 tr\u1EE5 Qu\u1ED1c
+      t\u1EBF (ISS)"
+    topicBadgeVietnamese: "KH\xC1M PH\xC1 KHOA H\u1ECCC"
+    summaryVietnamese: "M\u1EB7t Tr\u0103ng bay theo qu\u1EF9 \u0111\u1EA1o elip
+      quanh Tr\xE1i \u0110\u1EA5t, g\xF3p ph\u1EA7n \u1ED5n \u0111\u1ECBnh tr\u1EE5c
+      quay v\xE0 t\u1EA1o th\u1EE7y tri\u1EC1u \u0111\u1EA1i d\u01B0\u01A1ng. Tr\xEAn
+      qu\u1EF9 \u0111\u1EA1o t\u1EA7m th\u1EA5p (~400 km), Tr\u1EA1m V\u0169 tr\u1EE5
+      Qu\u1ED1c t\u1EBF ISS quay m\u1ED7i ~90 ph\xFAt."
+    subtitleLinesVietnamese:
+    - "Quan s\xE1t M\u1EB7t Tr\u0103ng di chuy\u1EC3n tr\xEAn qu\u1EF9 \u0111\u1EA1o
+      elip quanh Tr\xE1i \u0110\u1EA5t v\xE0 m\xF4 h\xECnh Tr\u1EA1m V\u0169 tr\u1EE5
+      Qu\u1ED1c t\u1EBF (ISS) b\xEAn ph\u1EA3i."
+    - "ISS l\xE0 ph\xF2ng th\xED nghi\u1EC7m vi tr\u1ECDng l\u1EF1c bay quanh Tr\xE1i
+      \u0110\u1EA5t v\u1EDBi v\u1EADn t\u1ED1c kho\u1EA3ng 7,66 km/gi\xE2y."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: -0.34, y: 0.44, z: 3.38}
+    planetLocalEulerAngles: {x: 4, y: 160, z: 0}
+    dioramaScaleMultiplier: 0.96
+    showCloudsLayer: 1
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 1
+    showDestinationProp: 1
+    propOffsetFromEye: {x: 0.92, y: 0.28, z: 2.66}
+    propEulerAngles: {x: 14, y: -38, z: 10}
+    propScaleMultiplier: 1

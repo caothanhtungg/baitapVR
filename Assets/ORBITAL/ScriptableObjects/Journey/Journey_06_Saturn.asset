@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb4eab4ee6eccf4daba8c10e87f1bad, type: 3}
+  m_Name: Journey_06_Saturn
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.Journey.OrbitalJourneyDestination
+  planetDefinition: {fileID: 11400000, guid: 856c8f23048531c4b8378fe22d7650e8, type: 2}
+  destinationId: saturn
+  journeyTitleVietnamese: "H\xE0nh tr\xECnh t\u1EDBi Sao Th\u1ED5"
+  arrivalIntroVietnamese: "Sao Th\u1ED5 c\xF3 \u0111\u01B0\u1EDDng k\xEDnh 116.464
+    km v\xE0 c\xE1ch M\u1EB7t Tr\u1EDDi 1.432,04 tri\u1EC7u km (~9,57 AU), n\u1ED5i
+    b\u1EADt v\u1EDBi h\u1EC7 v\xE0nh \u0111ai ph\u1EB3ng tr\u1EA3i r\u1ED9ng h\xE0ng
+    tr\u0103m ngh\xECn km."
+  alternatePlanetMaterial: {fileID: 0}
+  hasCloudLayer: 0
+  basePlanetDiameterMeters: 1.18
+  saturnRingDiameterMeters: 2.18
+  optionalPropPrefab: {fileID: 4419922976013616421, guid: 48a4e681e5585c947ab9727e5b3f58c4, type: 3}
+  propId: cassini
+  propCaptionVietnamese: "T\xE0u th\u0103m d\xF2 NASA Cassini-Huygens"
+  propNormalizedSizeMeters: 0.76
+  companionMoons:
+  - moonNameVietnamese: Titan
+    moonMaterial: {fileID: 2100000, guid: cbc22a6656c9ead498daff72d13a3e0a, type: 2}
+    offsetFromEye: {x: -1.26, y: 0.56, z: 3.3}
+    diameterMeters: 0.24
+    spinDegPerSec: 9
+    orbitAroundPlanet: 0
+    orbitSemiMajorAxisMeters: 1.58
+    orbitEccentricity: 0.32
+    orbitPlaneEulerAngles: {x: -30, y: 180, z: -20}
+    orbitStartAngleDegrees: 35
+    orbitAngularSpeedDegPerSec: 26
+  - moonNameVietnamese: Enceladus
+    moonMaterial: {fileID: 2100000, guid: b4e4d37cc87788643ad0f94b025ca9d4, type: 2}
+    offsetFromEye: {x: -1.12, y: 1.12, z: 3.2}
+    diameterMeters: 0.16
+    spinDegPerSec: 11
+    orbitAroundPlanet: 0
+    orbitSemiMajorAxisMeters: 1.58
+    orbitEccentricity: 0.32
+    orbitPlaneEulerAngles: {x: -30, y: 180, z: -20}
+    orbitStartAngleDegrees: 35
+    orbitAngularSpeedDegPerSec: 26
+  viewpoints:
+  - viewpointType: 0
+    viewpointId: saturn_overview
+    titleVietnamese: "Bi\u1EC3u t\u01B0\u1EE3ng v\u1EDBi h\u1EC7 v\xE0nh \u0111ai
+      r\u1EF1c r\u1EE1 nh\u1EA5t"
+    topicBadgeVietnamese: "TO\xC0N C\u1EA2NH"
+    summaryVietnamese: "Sao Th\u1ED5 c\xF3 \u0111\u01B0\u1EDDng k\xEDnh 116.464 km
+      v\xE0 c\xE1ch M\u1EB7t Tr\u1EDDi 1.432,04 tri\u1EC7u km (~9,57 AU), n\u1ED5i
+      b\u1EADt v\u1EDBi h\u1EC7 v\xE0nh \u0111ai ph\u1EB3ng tr\u1EA3i r\u1ED9ng h\xE0ng
+      tr\u0103m ngh\xECn km."
+    subtitleLinesVietnamese:
+    - "Ch\xE0o m\u1EEBng \u0111\u1EBFn v\u1EDBi Sao Th\u1ED5 \u2014 vi\xEAn ng\u1ECDc
+      c\u1EE7a H\u1EC7 M\u1EB7t Tr\u1EDDi v\u1EDBi h\u1EC7 v\xE0nh \u0111ai huy\u1EC1n
+      tho\u1EA1i."
+    - "Tr\u1EE5c nghi\xEAng 26,7\xB0 gi\xFAp ch\xFAng ta chi\xEAm ng\u01B0\u1EE1ng
+      r\xF5 c\u1EA5u tr\xFAc c\xE1c v\xF2ng \u0111ai t\u1EEB g\xF3c nh\xECn qu\u1EF9
+      \u0111\u1EA1o."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.46, z: 3.85}
+    planetLocalEulerAngles: {x: 0, y: 180, z: 0}
+    dioramaScaleMultiplier: 1
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 1
+    showCompanionMoons: 1
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 1
+    viewpointId: saturn_feature
+    titleVietnamese: "V\xE0nh \u0111ai b\u0103ng n\u01B0\u1EDBc v\xE0 kh\u1ED1i l\u01B0\u1EE3ng
+      ri\xEAng k\u1EF3 l\u1EA1"
+    topicBadgeVietnamese: "\u0110\u1EB6C \u0110I\u1EC2M N\u1ED4I B\u1EACT"
+    summaryVietnamese: "H\u1EC7 v\xE0nh \u0111ai Sao Th\u1ED5 c\u1EA5u t\u1EA1o t\u1EEB
+      h\xE0ng t\u1EF7 m\u1EA3nh b\u0103ng n\u01B0\u1EDBc v\xE0 \u0111\xE1 c\xF3 k\xEDch
+      th\u01B0\u1EDBc t\u1EEB h\u1EA1t b\u1EE5i \u0111\u1EBFn t\u1EA3ng \u0111\xE1
+      l\u1EDBn. Sao Th\u1ED5 c\u0169ng l\xE0 h\xE0nh tinh duy nh\u1EA5t c\xF3 kh\u1ED1i
+      l\u01B0\u1EE3ng ri\xEAng trung b\xECnh nh\u1ECF h\u01A1n n\u01B0\u1EDBc (~0,687
+      g/cm\xB3)."
+    subtitleLinesVietnamese:
+    - "Kho\u1EA3ng t\u1ED1i n\u1ED5i b\u1EADt gi\u1EEFa c\xE1c v\xE0nh \u0111ai ch\xEDnh
+      l\xE0 r\xE3nh Cassini r\u1ED9ng kho\u1EA3ng 4.800 km."
+    - "D\xF9 \u0111\u01B0\u1EDDng k\xEDnh \u0111\u1EA1t 116.464 km, m\u1ED9t ng\xE0y
+      t\u1EF1 quay tr\xEAn Sao Th\u1ED5 ch\u1EC9 d\xE0i kho\u1EA3ng 10,7 gi\u1EDD."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.42, z: 3.3}
+    planetLocalEulerAngles: {x: 0, y: 245, z: 0}
+    dioramaScaleMultiplier: 1.04
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 1
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 2
+    viewpointId: saturn_science
+    titleVietnamese: "T\xE0u Cassini-Huygens, Titan v\xE0 Enceladus"
+    topicBadgeVietnamese: "KH\xC1M PH\xC1 KHOA H\u1ECCC"
+    summaryVietnamese: "S\u1EE9 m\u1EC7nh Cassini-Huygens ho\u1EA1t \u0111\u1ED9ng
+      quanh Sao Th\u1ED5 su\u1ED1t 13 n\u0103m, ghi nh\u1EADn c\xE1c m\u1EA1ch phun
+      b\u0103ng n\u01B0\u1EDBc t\u1EEB Enceladus v\xE0 nh\u1EEFng h\u1ED3 metan-etan
+      l\u1ECFng tr\xEAn v\u1EC7 tinh Titan."
+    subtitleLinesVietnamese:
+    - "Quan s\xE1t b\xEAn ph\u1EA3i l\xE0 m\xF4 h\xECnh t\xE0u th\xE1m hi\u1EC3m
+      NASA Cassini-Huygens c\xF9ng Titan v\xE0 Enceladus."
+    - "Titan l\xE0 v\u1EC7 tinh duy nh\u1EA5t c\xF3 b\u1EA7u kh\xED quy\u1EC3n nit\u01A1
+      d\xE0y \u0111\u1EB7c v\xE0 chu tr\xECnh m\u01B0a l\u1ECFng tr\xEAn b\u1EC1
+      m\u1EB7t."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: -0.34, y: 0.46, z: 3.65}
+    planetLocalEulerAngles: {x: 0, y: 155, z: 0}
+    dioramaScaleMultiplier: 0.94
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 1
+    showCompanionMoons: 1
+    showDestinationProp: 1
+    propOffsetFromEye: {x: 1.02, y: 0.28, z: 2.74}
+    propEulerAngles: {x: 12, y: -34, z: 6}
+    propScaleMultiplier: 1

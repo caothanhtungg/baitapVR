@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a149bf3b0cca63041866e24dc6225595, type: 3}
+  m_Name: Planet_08_Neptune
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalPlanetDefinition
+  planetId: neptune
+  vietnameseName: "Sao H\u1EA3i V\u01B0\u01A1ng"
+  internationalName: Neptune
+  orderFromSun: 8
+  classificationVietnamese: "H\xE0nh tinh b\u0103ng kh\u1ED5ng l\u1ED3"
+  meanDiameterKm: 49244
+  meanDiameterDisplay: 49.244 km
+  meanDistanceFromSunKm: 4514953000
+  meanDistanceDisplay: "4.514,95 tri\u1EC7u km (~30,18 AU)"
+  orbitalPeriodDisplay: "164,79 n\u0103m (59.800 ng\xE0y)"
+  rotationPeriodDisplay: "16,1 gi\u1EDD"
+  shortIntroductionVietnamese: "H\xE0nh tinh ngo\xE0i c\xF9ng trong t\xE1m h\xE0nh
+    tinh ch\xEDnh, l\u1EA1nh gi\xE1, t\u1ED1i t\u0103m v\xE0 n\u1ED5i ti\u1EBFng
+    v\u1EDBi nh\u1EEFng c\u01A1n gi\xF3 si\xEAu thanh."
+  interestingFactsVietnamese:
+  - "S\u1EE9c gi\xF3 trong kh\xED quy\u1EC3n Sao H\u1EA3i V\u01B0\u01A1ng \u0111\u1EA1t
+    t\u1ED1c \u0111\u1ED9 m\u1EA1nh nh\u1EA5t H\u1EC7 M\u1EB7t Tr\u1EDDi, v\u01B0\u1EE3t
+    qu\xE1 2.000 km/gi\u1EDD."
+  - "\u0110\xE2y l\xE0 h\xE0nh tinh \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c t\xECm
+    ra nh\u1EDD t\xEDnh to\xE1n to\xE1n h\u1ECDc t\u1EEB nhi\u1EC5u lo\u1EA1n h\u1EA5p
+    d\u1EABn tr\u01B0\u1EDBc khi \u0111\u01B0\u1EE3c quan s\xE1t tr\u1EF1c ti\u1EBFp."
+  - "Qu\u1EF9 \u0111\u1EA1o r\u1EA5t xa khi\u1EBFn Sao H\u1EA3i V\u01B0\u01A1ng m\u1EA5t
+    g\u1EA7n 165 n\u0103m Tr\xE1i \u0110\u1EA5t m\u1EDBi ho\xE0n th\xE0nh m\u1ED9t
+    v\xF2ng quanh M\u1EB7t Tr\u1EDDi (c\xF3 16 m\u1EB7t tr\u0103ng)."
+  dataSourceReferences:
+  - https://science.nasa.gov/neptune/
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+  planetMaterial: {fileID: 2100000, guid: e64b50a9366f88045b11b5220121180e, type: 2}
+  ringMaterial: {fileID: 0}
+  accentColor: {r: 0.32, g: 0.56, b: 0.96, a: 1}
+  hoverEmissionColor: {r: 0.2, g: 0.4, b: 0.82, a: 1}
+  visualDiameterMeters: 0.6
+  gazeColliderRadiusMeters: 0.42
+  compressedOrbitRadiusMeters: 7.05
+  initialOrbitAngleDegrees: 40
+  orbitAngularSpeedDegPerSec: 0.9
+  axialTiltDegrees: 28.3
+  axialSpinDegPerSec: 20
+  hasPlanetaryRings: 0
+  ringInnerRadiusRatio: 0
+  ringOuterRadiusRatio: 0

@@ -1,0 +1,23 @@
+{
+    "name": "ORBITAL.Editor",
+    "rootNamespace": "ORBITAL.Editor",
+    "references": [
+        "ORBITAL.Runtime",
+        "ORBITAL.CardboardIntegration",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

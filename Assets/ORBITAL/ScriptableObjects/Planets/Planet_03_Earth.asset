@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a149bf3b0cca63041866e24dc6225595, type: 3}
+  m_Name: Planet_03_Earth
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalPlanetDefinition
+  planetId: earth
+  vietnameseName: "Tr\xE1i \u0110\u1EA5t"
+  internationalName: Earth
+  orderFromSun: 3
+  classificationVietnamese: "H\xE0nh tinh \u0111\u1EA5t \u0111\xE1"
+  meanDiameterKm: 12742
+  meanDiameterDisplay: 12.742,0 km
+  meanDistanceFromSunKm: 149598000
+  meanDistanceDisplay: "149,60 tri\u1EC7u km (1,00 AU)"
+  orbitalPeriodDisplay: "365,2 ng\xE0y (1,00 n\u0103m)"
+  rotationPeriodDisplay: "23,9 gi\u1EDD"
+  shortIntroductionVietnamese: "H\xE0nh tinh th\u1EE9 ba t\xEDnh t\u1EEB M\u1EB7t
+    Tr\u1EDDi v\xE0 l\xE0 thi\xEAn th\u1EC3 duy nh\u1EA5t \u0111\u01B0\u1EE3c x\xE1c
+    nh\u1EADn c\xF3 \u0111\u1EA1i d\u01B0\u01A1ng l\u1ECFng b\u1EC1n v\u1EEFng c\xF9ng
+    s\u1EF1 s\u1ED1ng."
+  interestingFactsVietnamese:
+  - "Kho\u1EA3ng 70% b\u1EC1 m\u1EB7t Tr\xE1i \u0110\u1EA5t \u0111\u01B0\u1EE3c bao
+    ph\u1EE7 b\u1EDFi n\u01B0\u1EDBc l\u1ECFng \u2014 y\u1EBFu t\u1ED1 n\u1EC1n t\u1EA3ng
+    cho kh\xED h\u1EADu v\xE0 sinh quy\u1EC3n."
+  - "Kh\xED quy\u1EC3n gi\xE0u nit\u01A1 (78%) v\xE0 oxy (21%) c\xF9ng t\u1EEB tr\u01B0\u1EDDng
+    m\u1EA1nh gi\xFAp che ch\u1EAFn b\u1EE9c x\u1EA1 c\xF3 h\u1EA1i t\u1EEB M\u1EB7t
+    Tr\u1EDDi."
+  - "Tr\xE1i \u0110\u1EA5t c\xF3 m\u1ED9t v\u1EC7 tinh t\u1EF1 nhi\xEAn l\u1EDBn
+    l\xE0 M\u1EB7t Tr\u0103ng, g\xF3p ph\u1EA7n \u1ED5n \u0111\u1ECBnh \u0111\u1ED9
+    nghi\xEAng tr\u1EE5c quay v\xE0 t\u1EA1o th\u1EE7y tri\u1EC1u."
+  dataSourceReferences:
+  - https://science.nasa.gov/earth/
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+  planetMaterial: {fileID: 2100000, guid: f9ed8e0db967125409650519bb5ecce3, type: 2}
+  ringMaterial: {fileID: 0}
+  accentColor: {r: 0.28, g: 0.65, b: 0.98, a: 1}
+  hoverEmissionColor: {r: 0.22, g: 0.52, b: 0.85, a: 1}
+  visualDiameterMeters: 0.5
+  gazeColliderRadiusMeters: 0.36
+  compressedOrbitRadiusMeters: 2.5
+  initialOrbitAngleDegrees: 335
+  orbitAngularSpeedDegPerSec: 4.2
+  axialTiltDegrees: 23.4
+  axialSpinDegPerSec: 18
+  hasPlanetaryRings: 0
+  ringInnerRadiusRatio: 0
+  ringOuterRadiusRatio: 0

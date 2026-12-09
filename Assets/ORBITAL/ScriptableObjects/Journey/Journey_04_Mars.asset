@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb4eab4ee6eccf4daba8c10e87f1bad, type: 3}
+  m_Name: Journey_04_Mars
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.Journey.OrbitalJourneyDestination
+  planetDefinition: {fileID: 11400000, guid: 37f472ee27a62ca4f8706f904eca6cc6, type: 2}
+  destinationId: mars
+  journeyTitleVietnamese: "H\xE0nh tr\xECnh t\u1EDBi Sao H\u1ECFa"
+  arrivalIntroVietnamese: "Sao H\u1ECFa c\xF3 \u0111\u01B0\u1EDDng k\xEDnh trung
+    b\xECnh 6.779,0 km v\xE0 quay c\xE1ch M\u1EB7t Tr\u1EDDi 227,96 tri\u1EC7u km
+    (~1,52 AU), n\u1ED5i b\u1EADt v\u1EDBi l\u1EDBp b\u1EE5i oxit s\u1EAFt \u0111\u1ECF
+    cam."
+  alternatePlanetMaterial: {fileID: 0}
+  hasCloudLayer: 0
+  basePlanetDiameterMeters: 1.46
+  saturnRingDiameterMeters: 2.65
+  optionalPropPrefab: {fileID: 919132149155446097, guid: df6a0a95ba8b63e4eb74bcb5ae2b969d, type: 3}
+  propId: mars_rover
+  propCaptionVietnamese: "Xe t\u1EF1 h\xE0nh th\xE1m hi\u1EC3m Sao H\u1ECFa"
+  propNormalizedSizeMeters: 0.62
+  companionMoons:
+  - moonNameVietnamese: Phobos
+    moonMaterial: {fileID: 2100000, guid: 814af103a08a44b48b04299d5aeb7699, type: 2}
+    offsetFromEye: {x: -1.12, y: 0.58, z: 3}
+    diameterMeters: 0.2
+    spinDegPerSec: 12
+    orbitAroundPlanet: 0
+    orbitSemiMajorAxisMeters: 1.58
+    orbitEccentricity: 0.32
+    orbitPlaneEulerAngles: {x: -30, y: 180, z: -20}
+    orbitStartAngleDegrees: 35
+    orbitAngularSpeedDegPerSec: 26
+  - moonNameVietnamese: Deimos
+    moonMaterial: {fileID: 2100000, guid: 2fdd41a940534ba469ef9ea4a7fbafee, type: 2}
+    offsetFromEye: {x: -1.02, y: 0.94, z: 3.06}
+    diameterMeters: 0.14
+    spinDegPerSec: 10
+    orbitAroundPlanet: 0
+    orbitSemiMajorAxisMeters: 1.58
+    orbitEccentricity: 0.32
+    orbitPlaneEulerAngles: {x: -30, y: 180, z: -20}
+    orbitStartAngleDegrees: 35
+    orbitAngularSpeedDegPerSec: 26
+  viewpoints:
+  - viewpointType: 0
+    viewpointId: mars_overview
+    titleVietnamese: "H\xE0nh tinh \u0110\u1ECF b\xEAn ngo\xE0i qu\u1EF9 \u0111\u1EA1o
+      Tr\xE1i \u0110\u1EA5t"
+    topicBadgeVietnamese: "TO\xC0N C\u1EA2NH"
+    summaryVietnamese: "Sao H\u1ECFa c\xF3 \u0111\u01B0\u1EDDng k\xEDnh trung b\xECnh
+      6.779,0 km v\xE0 quay c\xE1ch M\u1EB7t Tr\u1EDDi 227,96 tri\u1EC7u km (~1,52
+      AU), n\u1ED5i b\u1EADt v\u1EDBi l\u1EDBp b\u1EE5i oxit s\u1EAFt \u0111\u1ECF
+      cam."
+    subtitleLinesVietnamese:
+    - "Ch\xE0o m\u1EEBng \u0111\u1EBFn v\u1EDBi Sao H\u1ECFa \u2014 h\xE0nh tinh
+      \u0111\u1EA5t \u0111\xE1 th\u1EE9 t\u01B0 t\xEDnh t\u1EEB M\u1EB7t Tr\u1EDDi."
+    - "Hai v\u1EC7 tinh t\u1EF1 nhi\xEAn nh\u1ECF b\xE9 c\u1EE7a Sao H\u1ECFa l\xE0
+      Phobos v\xE0 Deimos c\xF3 h\xECnh d\xE1ng gi\u1ED1ng ti\u1EC3u h\xE0nh tinh."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.44, z: 3.35}
+    planetLocalEulerAngles: {x: 0, y: 175, z: 0}
+    dioramaScaleMultiplier: 1
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 1
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 1
+    viewpointId: mars_feature
+    titleVietnamese: "Olympus Mons v\xE0 Valles Marineris"
+    topicBadgeVietnamese: "\u0110\u1EB6C \u0110I\u1EC2M N\u1ED4I B\u1EACT"
+    summaryVietnamese: "Sao H\u1ECFa s\u1EDF h\u1EEFu Olympus Mons \u2014 ng\u1ECDn
+      n\xFAi l\u1EEDa l\u1EDBn nh\u1EA5t H\u1EC7 M\u1EB7t Tr\u1EDDi (cao ~21,9 km)
+      c\xF9ng h\u1EC7 th\u1ED1ng h\u1EBBm n\xFAi Valles Marineris d\xE0i h\u01A1n
+      4.000 km."
+    subtitleLinesVietnamese:
+    - "\u0110\u1ED9 d\xE0i m\u1ED9t ng\xE0y tr\xEAn Sao H\u1ECFa kh\xE1 gi\u1ED1ng
+      Tr\xE1i \u0110\u1EA5t: kho\u1EA3ng 24 gi\u1EDD 37 ph\xFAt (24,6 gi\u1EDD)."
+    - "Do tr\u1EE5c nghi\xEAng 25,2\xB0, Sao H\u1ECFa c\u0169ng tr\u1EA3i qua b\u1ED1n
+      m\xF9a c\xF9ng hai ch\u1ECFm b\u0103ng \u1EDF hai c\u1EF1c."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.4, z: 2.74}
+    planetLocalEulerAngles: {x: 10, y: 250, z: 0}
+    dioramaScaleMultiplier: 1.08
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 2
+    viewpointId: mars_science
+    titleVietnamese: "Xe t\u1EF1 h\xE0nh t\xECm ki\u1EBFm d\u1EA5u t\xEDch n\u01B0\u1EDBc
+      c\u1ED5 \u0111\u1EA1i"
+    topicBadgeVietnamese: "KH\xC1M PH\xC1 KHOA H\u1ECCC"
+    summaryVietnamese: "C\xE1c xe t\u1EF1 h\xE0nh th\xE1m hi\u1EC3m nh\u01B0 Curiosity
+      v\xE0 Perseverance \u0111\xE3 t\xECm th\u1EA5y d\u1EA5u t\xEDch l\xF2ng h\u1ED3,
+      s\u1ECFi cu\u1ED9i d\xF2ng ch\u1EA3y c\u1ED5 v\xE0 kho\xE1ng v\u1EADt s\xE9t
+      h\xECnh th\xE0nh trong m\xF4i tr\u01B0\u1EDDng \u1EA9m \u01B0\u1EDBt h\xE0ng
+      t\u1EF7 n\u0103m tr\u01B0\u1EDBc."
+    subtitleLinesVietnamese:
+    - "B\xEAn ph\u1EA3i l\xE0 m\xF4 h\xECnh xe t\u1EF1 h\xE0nh th\xE1m hi\u1EC3m
+      b\u1EC1 m\u1EB7t \u0111\xE1 b\u1EE5i c\u1EE7a Sao H\u1ECFa."
+    - "Nh\u1EEFng ph\xE1t hi\u1EC7n \u0111\u1ECBa ch\u1EA5t gi\xFAp c\xE1c nh\xE0
+      khoa h\u1ECDc t\xECm hi\u1EC3u xem Sao H\u1ECFa t\u1EEBng h\u1ED7 tr\u1EE3
+      s\u1EF1 s\u1ED1ng vi sinh hay kh\xF4ng."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: -0.34, y: 0.44, z: 3.34}
+    planetLocalEulerAngles: {x: 6, y: 120, z: 0}
+    dioramaScaleMultiplier: 0.96
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 1
+    showDestinationProp: 1
+    propOffsetFromEye: {x: 0.88, y: 0.18, z: 2.62}
+    propEulerAngles: {x: 10, y: -34, z: 0}
+    propScaleMultiplier: 1

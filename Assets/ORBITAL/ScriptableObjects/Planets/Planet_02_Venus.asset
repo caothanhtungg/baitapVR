@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a149bf3b0cca63041866e24dc6225595, type: 3}
+  m_Name: Planet_02_Venus
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalPlanetDefinition
+  planetId: venus
+  vietnameseName: Sao Kim
+  internationalName: Venus
+  orderFromSun: 2
+  classificationVietnamese: "H\xE0nh tinh \u0111\u1EA5t \u0111\xE1"
+  meanDiameterKm: 12103.6
+  meanDiameterDisplay: 12.103,6 km
+  meanDistanceFromSunKm: 108210000
+  meanDistanceDisplay: "108,21 tri\u1EC7u km (~0,72 AU)"
+  orbitalPeriodDisplay: "224,7 ng\xE0y Tr\xE1i \u0110\u1EA5t"
+  rotationPeriodDisplay: "243,0 ng\xE0y (quay ngh\u1ECBch chi\u1EC1u)"
+  shortIntroductionVietnamese: "H\xE0nh tinh n\xF3ng nh\u1EA5t H\u1EC7 M\u1EB7t Tr\u1EDDi
+    v\u1EDBi l\u1EDBp m\xE2y axit sunfuric d\xE0y \u0111\u1EB7c v\xE0 hi\u1EC7u \u1EE9ng
+    nh\xE0 k\xEDnh c\u1EF1c m\u1EA1nh."
+  interestingFactsVietnamese:
+  - "Sao Kim t\u1EF1 quay quanh tr\u1EE5c theo chi\u1EC1u ng\u01B0\u1EE3c l\u1EA1i
+    (ngh\u1ECBch chi\u1EC1u) n\xEAn M\u1EB7t Tr\u1EDDi m\u1ECDc \u1EDF h\u01B0\u1EDBng
+    T\xE2y v\xE0 l\u1EB7n \u1EDF h\u01B0\u1EDBng \u0110\xF4ng."
+  - "\xC1p su\u1EA5t kh\xED quy\u1EC3n tr\xEAn b\u1EC1 m\u1EB7t l\u1EDBn g\u1EA5p
+    kho\u1EA3ng 92 l\u1EA7n Tr\xE1i \u0110\u1EA5t, t\u01B0\u01A1ng \u0111\u01B0\u01A1ng
+    \u0111\u1ED9 s\xE2u 900 m d\u01B0\u1EDBi \u0111\u1EA1i d\u01B0\u01A1ng."
+  - "M\u1ED9t ng\xE0y t\u1EF1 quay c\u1EE7a Sao Kim (243 ng\xE0y) c\xF2n d\xE0i h\u01A1n
+    c\u1EA3 m\u1ED9t n\u0103m quay quanh M\u1EB7t Tr\u1EDDi c\u1EE7a ch\xEDnh n\xF3
+    (224,7 ng\xE0y)."
+  dataSourceReferences:
+  - https://science.nasa.gov/venus/
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+  planetMaterial: {fileID: 2100000, guid: d7de455488eabb748b66964201e7df54, type: 2}
+  ringMaterial: {fileID: 0}
+  accentColor: {r: 0.95, g: 0.8, b: 0.45, a: 1}
+  hoverEmissionColor: {r: 0.7, g: 0.56, b: 0.25, a: 1}
+  visualDiameterMeters: 0.48
+  gazeColliderRadiusMeters: 0.36
+  compressedOrbitRadiusMeters: 1.9
+  initialOrbitAngleDegrees: 232
+  orbitAngularSpeedDegPerSec: 5.4
+  axialTiltDegrees: 2.6
+  axialSpinDegPerSec: -4
+  hasPlanetaryRings: 0
+  ringInnerRadiusRatio: 0
+  ringOuterRadiusRatio: 0

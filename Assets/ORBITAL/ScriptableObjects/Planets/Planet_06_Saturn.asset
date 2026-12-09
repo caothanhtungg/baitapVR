@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a149bf3b0cca63041866e24dc6225595, type: 3}
+  m_Name: Planet_06_Saturn
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalPlanetDefinition
+  planetId: saturn
+  vietnameseName: "Sao Th\u1ED5"
+  internationalName: Saturn
+  orderFromSun: 6
+  classificationVietnamese: "H\xE0nh tinh kh\xED kh\u1ED5ng l\u1ED3"
+  meanDiameterKm: 116464
+  meanDiameterDisplay: 116.464 km
+  meanDistanceFromSunKm: 1432041000
+  meanDistanceDisplay: "1.432,04 tri\u1EC7u km (~9,57 AU)"
+  orbitalPeriodDisplay: "29,45 n\u0103m (10.747 ng\xE0y)"
+  rotationPeriodDisplay: "10,7 gi\u1EDD"
+  shortIntroductionVietnamese: "H\xE0nh tinh kh\xED kh\u1ED5ng l\u1ED3 n\u1ED5i b\u1EADt
+    v\u1EDBi h\u1EC7 th\u1ED1ng v\xE0nh \u0111ai b\u0103ng v\xE0 \u0111\xE1 tr\xE1ng
+    l\u1EC7 nh\u1EA5t trong H\u1EC7 M\u1EB7t Tr\u1EDDi."
+  interestingFactsVietnamese:
+  - "H\u1EC7 v\xE0nh \u0111ai c\u1EE7a Sao Th\u1ED5 r\u1ED9ng h\xE0ng tr\u0103m ngh\xECn
+    kil\xF4m\xE9t nh\u01B0ng trung b\xECnh ch\u1EC9 d\xE0y v\xE0i ch\u1EE5c m\xE9t
+    \u1EDF c\xE1c v\xE0nh ch\xEDnh."
+  - "Sao Th\u1ED5 l\xE0 h\xE0nh tinh duy nh\u1EA5t c\xF3 kh\u1ED1i l\u01B0\u1EE3ng
+    ri\xEAng trung b\xECnh nh\u1ECF h\u01A1n n\u01B0\u1EDBc (kho\u1EA3ng 0,687 g/cm\xB3)."
+  - "Sao Th\u1ED5 hi\u1EC7n l\xE0 h\xE0nh tinh c\xF3 nhi\u1EC1u v\u1EC7 tinh t\u1EF1
+    nhi\xEAn nh\u1EA5t H\u1EC7 M\u1EB7t Tr\u1EDDi (h\xE0ng tr\u0103m v\u1EC7 tinh
+    \u0111\u01B0\u1EE3c x\xE1c nh\u1EADn), n\u1ED5i b\u1EADt nh\u01B0 Titan v\xE0
+    Enceladus."
+  dataSourceReferences:
+  - https://science.nasa.gov/saturn/
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+  planetMaterial: {fileID: 2100000, guid: 11de387d001f16b42b222be2f2f334ea, type: 2}
+  ringMaterial: {fileID: 2100000, guid: 5aab68cbd20aa3b409eb433446e81755, type: 2}
+  accentColor: {r: 0.94, g: 0.84, b: 0.62, a: 1}
+  hoverEmissionColor: {r: 0.72, g: 0.6, b: 0.34, a: 1}
+  visualDiameterMeters: 0.82
+  gazeColliderRadiusMeters: 0.5
+  compressedOrbitRadiusMeters: 5.15
+  initialOrbitAngleDegrees: 72
+  orbitAngularSpeedDegPerSec: 1.55
+  axialTiltDegrees: 26.7
+  axialSpinDegPerSec: 26
+  hasPlanetaryRings: 1
+  ringInnerRadiusRatio: 1.32
+  ringOuterRadiusRatio: 2.15

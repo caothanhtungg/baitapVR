@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb4eab4ee6eccf4daba8c10e87f1bad, type: 3}
+  m_Name: Journey_02_Venus
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.Journey.OrbitalJourneyDestination
+  planetDefinition: {fileID: 11400000, guid: f2b4f80b77b348449ae72f35154427a5, type: 2}
+  destinationId: venus
+  journeyTitleVietnamese: "H\xE0nh tr\xECnh t\u1EDBi Sao Kim"
+  arrivalIntroVietnamese: "Sao Kim th\u01B0\u1EDDng \u0111\u01B0\u1EE3c v\xED l\xE0
+    'ch\u1ECB em song sinh' v\u1EC1 k\xEDch th\u01B0\u1EDBc v\u1EDBi Tr\xE1i \u0110\u1EA5t
+    (12.103,6 km), nh\u01B0ng b\u1ECB bao ph\u1EE7 ho\xE0n to\xE0n b\u1EDFi l\u1EDBp
+    m\xE2y d\xE0y ph\u1EA3n x\u1EA1 \xE1nh s\xE1ng c\u1EF1c m\u1EA1nh."
+  alternatePlanetMaterial: {fileID: 2100000, guid: feba18ad87c414745a3e239634e3c438, type: 2}
+  hasCloudLayer: 0
+  basePlanetDiameterMeters: 1.48
+  saturnRingDiameterMeters: 2.65
+  optionalPropPrefab: {fileID: 0}
+  propId: 
+  propCaptionVietnamese: 
+  propNormalizedSizeMeters: 0.72
+  companionMoons: []
+  viewpoints:
+  - viewpointType: 0
+    viewpointId: venus_overview
+    titleVietnamese: "L\u1EDBp m\xE2y axit sunfuric d\xE0y \u0111\u1EB7c"
+    topicBadgeVietnamese: "TO\xC0N C\u1EA2NH"
+    summaryVietnamese: "Sao Kim th\u01B0\u1EDDng \u0111\u01B0\u1EE3c v\xED l\xE0
+      'ch\u1ECB em song sinh' v\u1EC1 k\xEDch th\u01B0\u1EDBc v\u1EDBi Tr\xE1i \u0110\u1EA5t
+      (12.103,6 km), nh\u01B0ng b\u1ECB bao ph\u1EE7 ho\xE0n to\xE0n b\u1EDFi l\u1EDBp
+      m\xE2y d\xE0y ph\u1EA3n x\u1EA1 \xE1nh s\xE1ng c\u1EF1c m\u1EA1nh."
+    subtitleLinesVietnamese:
+    - "B\u1EA1n \u0111ang quan s\xE1t Sao Kim \u2014 thi\xEAn th\u1EC3 s\xE1ng r\u1EF1c
+      r\u1EE1 nh\u1EA5t tr\xEAn b\u1EA7u tr\u1EDDi \u0111\xEAm sau M\u1EB7t Tr\u0103ng."
+    - "B\u1EA7u kh\xED quy\u1EC3n d\xE0y \u0111\u1EB7c ch\u1EE7 y\u1EBFu g\u1ED3m
+      kh\xED CO2 c\xF9ng t\u1EA7ng m\xE2y axit sunfuric che k\xEDn m\u1EB7t \u0111\u1EA5t."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.44, z: 3.3}
+    planetLocalEulerAngles: {x: 0, y: 150, z: 0}
+    dioramaScaleMultiplier: 1
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 1
+    viewpointId: venus_feature
+    titleVietnamese: "Hi\u1EC7u \u1EE9ng nh\xE0 k\xEDnh v\xE0 chi\u1EC1u quay ngh\u1ECBch"
+    topicBadgeVietnamese: "\u0110\u1EB6C \u0110I\u1EC2M N\u1ED4I B\u1EACT"
+    summaryVietnamese: "Hi\u1EC7u \u1EE9ng nh\xE0 k\xEDnh m\u1EA5t ki\u1EC3m so\xE1t
+      khi\u1EBFn Sao Kim n\xF3ng nh\u1EA5t H\u1EC7 M\u1EB7t Tr\u1EDDi (~465\xB0C)
+      v\u1EDBi \xE1p su\u1EA5t b\u1EC1 m\u1EB7t l\u1EDBn g\u1EA5p 92 l\u1EA7n Tr\xE1i
+      \u0110\u1EA5t. H\xE0nh tinh n\xE0y quay ngh\u1ECBch chi\u1EC1u so v\u1EDBi
+      \u0111a s\u1ED1 h\xE0nh tinh."
+    subtitleLinesVietnamese:
+    - "M\u1ED9t ng\xE0y t\u1EF1 quay c\u1EE7a Sao Kim d\xE0i 243 ng\xE0y Tr\xE1i
+      \u0110\u1EA5t \u2014 l\xE2u h\u01A1n c\u1EA3 m\u1ED9t n\u0103m c\u1EE7a ch\xEDnh
+      n\xF3 (224,7 ng\xE0y)."
+    - "V\xEC quay ng\u01B0\u1EE3c chi\u1EC1u, tr\xEAn Sao Kim M\u1EB7t Tr\u1EDDi
+      m\u1ECDc \u1EDF h\u01B0\u1EDBng T\xE2y v\xE0 l\u1EB7n \u1EDF h\u01B0\u1EDBng
+      \u0110\xF4ng."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.4, z: 2.74}
+    planetLocalEulerAngles: {x: 6, y: 235, z: 0}
+    dioramaScaleMultiplier: 1.08
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 2
+    viewpointId: venus_science
+    titleVietnamese: "\u0110\u1ECBa h\xECnh n\xFAi l\u1EEDa xuy\xEAn l\u1EDBp m\xE2y
+      (D\u1EEF li\u1EC7u radar)"
+    topicBadgeVietnamese: "KH\xC1M PH\xC1 KHOA H\u1ECCC"
+    summaryVietnamese: "Khi xuy\xEAn qua t\u1EA7ng m\xE2y b\u1EB1ng s\xF3ng radar
+      nh\u01B0 s\u1EE9 m\u1EC7nh NASA Magellan, ta th\u1EA5y b\xECnh nguy\xEAn dung
+      nham r\u1ED9ng l\u1EDBn v\xE0 h\xE0ng ngh\xECn n\xFAi l\u1EEDa c\u1ED5 \u0111\u1EA1i
+      bao ph\u1EE7 b\u1EC1 m\u1EB7t Sao Kim."
+    subtitleLinesVietnamese:
+    - "\xC1nh s\xE1ng th\u01B0\u1EDDng kh\xF4ng xuy\xEAn qua \u0111\u01B0\u1EE3c
+      t\u1EA7ng m\xE2y Sao Kim, nh\u01B0ng s\xF3ng radar \u0111\xE3 d\u1EF1ng n\xEAn
+      b\u1EA3n \u0111\u1ED3 b\u1EC1 m\u1EB7t n\xE0y."
+    - "H\u01A1n 80% b\u1EC1 m\u1EB7t Sao Kim \u0111\u01B0\u1EE3c h\xECnh th\xE0nh
+      b\u1EDFi c\xE1c \u0111\u1ED3ng b\u1EB1ng \u0111\xE1 bazan n\xFAi l\u1EEDa r\u1ED9ng
+      l\u1EDBn."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.42, z: 3}
+    planetLocalEulerAngles: {x: 4, y: 110, z: 0}
+    dioramaScaleMultiplier: 1.05
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 1
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1

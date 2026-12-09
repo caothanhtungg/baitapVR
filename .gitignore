@@ -1,0 +1,52 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Visual Studio / IDE / Gradle / Unity generated files
+/.vs/
+/.idea/
+/.gradle/
+/ExportedObj/
+/.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.stackdump
+
+# Build outputs (APKs are published via GitHub Releases)
+*.apk
+*.aab
+*.unitypackage
+
+# OS junk
+sysinfo.txt
+[Tt]humbs.db
+.DS_Store
+
+# Crashlytics / Android temp
+crashlytics-build.properties
+/[Aa]ssets/AddressableAssetsData/*/*.bin*
+
+# User-requested exclusions (docs, internal reports, local assistant workspace config)
+/docs/
+/ORBITAL_*.md
+/.agents/
+/project.yaml

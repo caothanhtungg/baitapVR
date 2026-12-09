@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb4eab4ee6eccf4daba8c10e87f1bad, type: 3}
+  m_Name: Journey_01_Mercury
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.Journey.OrbitalJourneyDestination
+  planetDefinition: {fileID: 11400000, guid: 8a0e227c0ae557f4b826429ff21fbee4, type: 2}
+  destinationId: mercury
+  journeyTitleVietnamese: "H\xE0nh tr\xECnh t\u1EDBi Sao Th\u1EE7y"
+  arrivalIntroVietnamese: "Sao Th\u1EE7y c\xF3 \u0111\u01B0\u1EDDng k\xEDnh trung
+    b\xECnh 4.879,4 km v\xE0 chuy\u1EC3n \u0111\u1ED9ng tr\xEAn qu\u1EF9 \u0111\u1EA1o
+    c\xE1ch M\u1EB7t Tr\u1EDDi 57,91 tri\u1EC7u km, ho\xE0n th\xE0nh m\u1ED9t v\xF2ng
+    quay ch\u1EC9 trong 88 ng\xE0y Tr\xE1i \u0110\u1EA5t."
+  alternatePlanetMaterial: {fileID: 0}
+  hasCloudLayer: 0
+  basePlanetDiameterMeters: 1.46
+  saturnRingDiameterMeters: 2.65
+  optionalPropPrefab: {fileID: 0}
+  propId: 
+  propCaptionVietnamese: 
+  propNormalizedSizeMeters: 0.72
+  companionMoons: []
+  viewpoints:
+  - viewpointType: 0
+    viewpointId: mercury_overview
+    titleVietnamese: "H\xE0nh tinh \u0111\u1EA5t \u0111\xE1 g\u1EA7n M\u1EB7t Tr\u1EDDi
+      nh\u1EA5t"
+    topicBadgeVietnamese: "TO\xC0N C\u1EA2NH"
+    summaryVietnamese: "Sao Th\u1EE7y c\xF3 \u0111\u01B0\u1EDDng k\xEDnh trung b\xECnh
+      4.879,4 km v\xE0 chuy\u1EC3n \u0111\u1ED9ng tr\xEAn qu\u1EF9 \u0111\u1EA1o
+      c\xE1ch M\u1EB7t Tr\u1EDDi 57,91 tri\u1EC7u km, ho\xE0n th\xE0nh m\u1ED9t v\xF2ng
+      quay ch\u1EC9 trong 88 ng\xE0y Tr\xE1i \u0110\u1EA5t."
+    subtitleLinesVietnamese:
+    - "Ch\xE0o m\u1EEBng b\u1EA1n \u0111\u1EBFn v\u1EDBi Sao Th\u1EE7y \u2014 h\xE0nh
+      tinh nh\u1ECF nh\u1EA5t v\xE0 g\u1EA7n M\u1EB7t Tr\u1EDDi nh\u1EA5t trong H\u1EC7
+      M\u1EB7t Tr\u1EDDi."
+    - "B\u1EC1 m\u1EB7t \u0111\xE1 x\xE1m c\u1EE7a Sao Th\u1EE7y chi ch\xEDt h\u1ED1
+      va ch\u1EA1m thi\xEAn th\u1EA1ch t\u01B0\u01A1ng t\u1EF1 M\u1EB7t Tr\u0103ng
+      c\u1EE7a ch\xFAng ta."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.44, z: 3.3}
+    planetLocalEulerAngles: {x: 0, y: 165, z: 0}
+    dioramaScaleMultiplier: 1
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 1
+    viewpointId: mercury_feature
+    titleVietnamese: "Bi\xEAn \u0111\u1ED9 nhi\u1EC7t c\u1EF1c \u0111oan v\xE0 l\xF5i
+      s\u1EAFt kh\u1ED5ng l\u1ED3"
+    topicBadgeVietnamese: "\u0110\u1EB6C \u0110I\u1EC2M N\u1ED4I B\u1EACT"
+    summaryVietnamese: "Do b\u1EA7u kh\xED quy\u1EC3n ngo\u1EA1i t\u1EA7ng c\u1EF1c
+      m\u1ECFng kh\xF4ng gi\u1EEF \u0111\u01B0\u1EE3c nhi\u1EC7t, nhi\u1EC7t \u0111\u1ED9
+      b\u1EC1 m\u1EB7t Sao Th\u1EE7y v\u1ECDt l\xEAn ~427\xB0C v\xE0o ban ng\xE0y
+      v\xE0 t\u1EE5t xu\u1ED1ng -173\xB0C v\xE0o ban \u0111\xEAm."
+    subtitleLinesVietnamese:
+    - "Kh\xF4ng kh\xED qu\xE1 lo\xE3ng khi\u1EBFn nhi\u1EC7t \u0111\u1ED9 gi\u1EEFa
+      ng\xE0y v\xE0 \u0111\xEAm tr\xEAn Sao Th\u1EE7y ch\xEAnh l\u1EC7ch t\u1EDBi
+      600\xB0C."
+    - "B\xEAn d\u01B0\u1EDBi l\u1EDBp v\u1ECF \u0111\xE1, l\xF5i s\u1EAFt kh\u1ED5ng
+      l\u1ED3 chi\u1EBFm ph\u1EA7n l\u1EDBn b\xE1n k\xEDnh h\xE0nh tinh v\xE0 t\u1EA1o
+      t\u1EEB tr\u01B0\u1EDDng y\u1EBFu."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.4, z: 2.75}
+    planetLocalEulerAngles: {x: 8, y: 255, z: 4}
+    dioramaScaleMultiplier: 1.08
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1
+  - viewpointType: 2
+    viewpointId: mercury_science
+    titleVietnamese: "M\u1ED9t ng\xE0y M\u1EB7t Tr\u1EDDi d\xE0i g\u1EA5p \u0111\xF4i
+      m\u1ED9t n\u0103m"
+    topicBadgeVietnamese: "KH\xC1M PH\xC1 KHOA H\u1ECCC"
+    summaryVietnamese: "Nh\u1EDD c\u1ED9ng h\u01B0\u1EDFng t\u1EF1 quay 3:2, m\u1ED9t
+      ng\xE0y M\u1EB7t Tr\u1EDDi tr\xEAn Sao Th\u1EE7y k\xE9o d\xE0i t\u1EDBi 176
+      ng\xE0y Tr\xE1i \u0110\u1EA5t. T\u1EA1i c\xE1c h\u1ED1 s\xE2u v\xF9ng c\u1EF1c
+      kh\xF4ng bao gi\u1EDD \u0111\xF3n n\u1EAFng, radar v\u1EABn ph\xE1t hi\u1EC7n
+      b\u0103ng n\u01B0\u1EDBc."
+    subtitleLinesVietnamese:
+    - "T\u1EEB b\xECnh minh n\xE0y \u0111\u1EBFn b\xECnh minh ti\u1EBFp theo tr\xEAn
+      Sao Th\u1EE7y k\xE9o d\xE0i b\u1EB1ng hai n\u0103m quay quanh M\u1EB7t Tr\u1EDDi."
+    - "C\xE1c t\xE0u th\u0103m d\xF2 Mariner 10 v\xE0 MESSENGER \u0111\xE3 l\u1EADp
+      b\u1EA3n \u0111\u1ED3 to\xE0n di\u1EC7n b\u1EC1 m\u1EB7t \u0111\u1EA7y s\u1EB9o
+      va ch\u1EA1m n\xE0y."
+    subtitleSegmentSeconds: 5.5
+    optionalNarrationClip: {fileID: 0}
+    planetOffsetFromEye: {x: 0, y: 0.42, z: 3.05}
+    planetLocalEulerAngles: {x: -12, y: 45, z: 0}
+    dioramaScaleMultiplier: 1.04
+    showCloudsLayer: 0
+    useAlternatePlanetMaterial: 0
+    showPlanetaryRings: 0
+    showCompanionMoons: 0
+    showDestinationProp: 0
+    propOffsetFromEye: {x: 0.95, y: 0.24, z: 2.75}
+    propEulerAngles: {x: 8, y: -38, z: 4}
+    propScaleMultiplier: 1

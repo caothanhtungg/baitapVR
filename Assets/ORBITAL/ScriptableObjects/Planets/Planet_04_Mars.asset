@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a149bf3b0cca63041866e24dc6225595, type: 3}
+  m_Name: Planet_04_Mars
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalPlanetDefinition
+  planetId: mars
+  vietnameseName: "Sao H\u1ECFa"
+  internationalName: Mars
+  orderFromSun: 4
+  classificationVietnamese: "H\xE0nh tinh \u0111\u1EA5t \u0111\xE1"
+  meanDiameterKm: 6779
+  meanDiameterDisplay: 6.779,0 km
+  meanDistanceFromSunKm: 227956000
+  meanDistanceDisplay: "227,96 tri\u1EC7u km (~1,52 AU)"
+  orbitalPeriodDisplay: "687,0 ng\xE0y (~1,88 n\u0103m)"
+  rotationPeriodDisplay: "24,6 gi\u1EDD"
+  shortIntroductionVietnamese: "H\xE0nh tinh \u0110\u1ECF n\u1ED5i ti\u1EBFng v\u1EDBi
+    l\u1EDBp b\u1EE5i oxit s\u1EAFt, n\xFAi l\u1EEDa kh\u1ED5ng l\u1ED3 v\xE0 nh\u1EEFng
+    d\u1EA5u t\xEDch d\xF2ng ch\u1EA3y c\u1ED5 \u0111\u1EA1i."
+  interestingFactsVietnamese:
+  - "Ng\u1ECDn n\xFAi l\u1EEDa Olympus Mons tr\xEAn Sao H\u1ECFa l\xE0 ng\u1ECDn
+    n\xFAi l\u1EDBn nh\u1EA5t H\u1EC7 M\u1EB7t Tr\u1EDDi, cao g\u1EA5p kho\u1EA3ng
+    ba l\u1EA7n \u0111\u1EC9nh Everest."
+  - "H\u1EBBm n\xFAi Valles Marineris tr\u1EA3i d\xE0i h\xE0ng ngh\xECn kil\xF4m\xE9t,
+    v\xE0 Sao H\u1ECFa c\xF3 hai m\u1EB7t tr\u0103ng nh\u1ECF l\xE0 Phobos v\xE0
+    Deimos."
+  - "\u0110\u1ED9 d\xE0i m\u1ED9t ng\xE0y tr\xEAn Sao H\u1ECFa (kho\u1EA3ng 24,6
+    gi\u1EDD) r\u1EA5t g\u1EA7n v\u1EDBi m\u1ED9t ng\xE0y tr\xEAn Tr\xE1i \u0110\u1EA5t."
+  dataSourceReferences:
+  - https://science.nasa.gov/mars/
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+  planetMaterial: {fileID: 2100000, guid: 071af053113b5714f98c4d83aa6e29a7, type: 2}
+  ringMaterial: {fileID: 0}
+  accentColor: {r: 0.92, g: 0.42, b: 0.24, a: 1}
+  hoverEmissionColor: {r: 0.75, g: 0.28, b: 0.16, a: 1}
+  visualDiameterMeters: 0.4
+  gazeColliderRadiusMeters: 0.34
+  compressedOrbitRadiusMeters: 3.1
+  initialOrbitAngleDegrees: 32
+  orbitAngularSpeedDegPerSec: 3.3
+  axialTiltDegrees: 25.2
+  axialSpinDegPerSec: 17
+  hasPlanetaryRings: 0
+  ringInnerRadiusRatio: 0
+  ringOuterRadiusRatio: 0

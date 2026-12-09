@@ -1,0 +1,37 @@
+* text=auto
+
+# Unity YAML / Scripts
+*.cs text
+*.asmdef text
+*.json text
+*.shader text
+*.hlsl text
+*.compute text
+*.cginc text
+*.uxml text
+*.uss text
+
+# Binaries
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary
+*.tga binary
+*.psd binary
+*.exr binary
+*.hdr binary
+*.glb binary
+*.fbx binary
+*.obj binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.aar binary
+*.jar binary
+*.dll binary
+*.so binary
+*.a binary
+*.cubemap binary

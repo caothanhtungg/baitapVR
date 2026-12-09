@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a149bf3b0cca63041866e24dc6225595, type: 3}
+  m_Name: Planet_07_Uranus
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalPlanetDefinition
+  planetId: uranus
+  vietnameseName: "Sao Thi\xEAn V\u01B0\u01A1ng"
+  internationalName: Uranus
+  orderFromSun: 7
+  classificationVietnamese: "H\xE0nh tinh b\u0103ng kh\u1ED5ng l\u1ED3"
+  meanDiameterKm: 50724
+  meanDiameterDisplay: 50.724 km
+  meanDistanceFromSunKm: 2867043000
+  meanDistanceDisplay: "2.867,04 tri\u1EC7u km (~19,17 AU)"
+  orbitalPeriodDisplay: "84,02 n\u0103m (30.589 ng\xE0y)"
+  rotationPeriodDisplay: "17,2 gi\u1EDD (quay nghi\xEAng ~98\xB0)"
+  shortIntroductionVietnamese: "H\xE0nh tinh b\u0103ng kh\u1ED5ng l\u1ED3 mang s\u1EAFc
+    xanh ng\u1ECDc do kh\xED m\xEA-tan h\u1EA5p th\u1EE5 \xE1nh s\xE1ng \u0111\u1ECF,
+    t\u1EF1 quay g\u1EA7n nh\u01B0 n\u1EB1m ngang."
+  interestingFactsVietnamese:
+  - "Tr\u1EE5c quay c\u1EE7a Sao Thi\xEAn V\u01B0\u01A1ng nghi\xEAng t\u1EDBi kho\u1EA3ng
+    98\xB0, khi\u1EBFn h\xE0nh tinh tr\xF4ng nh\u01B0 \u0111ang l\u0103n d\u1ECDc
+    theo qu\u1EF9 \u0111\u1EA1o."
+  - "\u0110\u1ED9 nghi\xEAng c\u1EF1c \u0111oan t\u1EA1o ra b\u1ED1n m\xF9a k\xE9o
+    d\xE0i kho\u1EA3ng 21 n\u0103m, khi\u1EBFn m\u1ED7i v\xF9ng c\u1EF1c \u0111\xF3n
+    n\u1EAFng ho\u1EB7c ch\xECm trong b\xF3ng t\u1ED1i li\xEAn t\u1EE5c t\u1EDBi
+    42 n\u0103m."
+  - "Kh\u1ED1i l\u01B0\u1EE3ng ph\u1EA7n l\u1EDBn g\u1ED3m ch\u1EA5t l\u1ECFng b\u0103ng
+    n\u01B0\u1EDBc, amoniac v\xE0 m\xEA-tan bao quanh l\xF5i \u0111\xE1, c\xF9ng
+    28 v\u1EC7 tinh \u0111\xE3 bi\u1EBFt."
+  dataSourceReferences:
+  - https://science.nasa.gov/uranus/
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+  planetMaterial: {fileID: 2100000, guid: bea51887238855046ac8d3e5b349ab60, type: 2}
+  ringMaterial: {fileID: 0}
+  accentColor: {r: 0.55, g: 0.88, b: 0.94, a: 1}
+  hoverEmissionColor: {r: 0.28, g: 0.68, b: 0.78, a: 1}
+  visualDiameterMeters: 0.62
+  gazeColliderRadiusMeters: 0.42
+  compressedOrbitRadiusMeters: 6.2
+  initialOrbitAngleDegrees: 292
+  orbitAngularSpeedDegPerSec: 1.15
+  axialTiltDegrees: 97.8
+  axialSpinDegPerSec: -20
+  hasPlanetaryRings: 0
+  ringInnerRadiusRatio: 0
+  ringOuterRadiusRatio: 0

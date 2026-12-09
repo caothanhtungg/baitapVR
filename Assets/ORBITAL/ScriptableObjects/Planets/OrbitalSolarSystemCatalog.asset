@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa4c2a4512e3484b88d54f32366e688, type: 3}
+  m_Name: OrbitalSolarSystemCatalog
+  m_EditorClassIdentifier: ORBITAL.Runtime::ORBITAL.SolarSystem.OrbitalSolarSystemCatalog
+  planets:
+  - {fileID: 11400000, guid: 8a0e227c0ae557f4b826429ff21fbee4, type: 2}
+  - {fileID: 11400000, guid: f2b4f80b77b348449ae72f35154427a5, type: 2}
+  - {fileID: 11400000, guid: e2d11a747ee994e4bb2512e624593ebb, type: 2}
+  - {fileID: 11400000, guid: 37f472ee27a62ca4f8706f904eca6cc6, type: 2}
+  - {fileID: 11400000, guid: 697d17f831eeede4db3a713140a439c9, type: 2}
+  - {fileID: 11400000, guid: 856c8f23048531c4b8378fe22d7650e8, type: 2}
+  - {fileID: 11400000, guid: 55ec502cfda62234d93218b30328d4e4, type: 2}
+  - {fileID: 11400000, guid: a9a0b4be8dec6ef45a15f2be22bb9ca5, type: 2}
+  scaleDisclaimerVietnamese: "L\u01B0u \xFD gi\xE1o d\u1EE5c: K\xEDch th\u01B0\u1EDBc
+    h\xE0nh tinh v\xE0 kho\u1EA3ng c\xE1ch qu\u1EF9 \u0111\u1EA1o \u0111\u01B0\u1EE3c
+    thu g\u1ECDn \u0111\u1EC3 b\u1EA1n quan s\xE1t r\xF5 to\xE0n H\u1EC7 M\u1EB7t
+    Tr\u1EDDi trong VR."
