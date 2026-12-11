@@ -176,6 +176,67 @@ namespace ORBITAL.EditorTools
             Debug.Log(report.ToString());
         }
 
+        [MenuItem("ORBITAL/Textures/Apply Max Sharpness Settings (4K ASTC 4x4 + Trilinear + Aniso)")]
+        public static void ApplyMaxSharpnessSettingsInPlace()
+        {
+            var report = new StringBuilder();
+            report.AppendLine("[OrbitalTexture8kUpgradeTool] Applying Max Sharpness (4K ASTC_4x4 + Trilinear + Aniso 8)...");
+
+            for (int i = 0; i < UpgradeSpecs.Length; i++)
+            {
+                UpgradeSpec spec = UpgradeSpecs[i];
+                string assetPath = $"{TexturesRoot}/{spec.NewFileName}";
+                var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                if (importer == null)
+                {
+                    throw new InvalidOperationException($"TextureImporter not found at {assetPath}");
+                }
+
+                int maxAndroidSize = string.IsNullOrEmpty(spec.SourceRelativePath) ? 2048 : 4096;
+
+                importer.textureType = spec.IsNormalMap ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                importer.mipmapEnabled = true;
+                importer.sRGBTexture = !spec.IsNormalMap;
+                importer.alphaIsTransparency = spec.AlphaIsTransparency;
+                importer.wrapMode = spec.WrapMode;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.anisoLevel = 8;
+                importer.mipMapBias = -0.25f;
+                importer.maxTextureSize = 4096;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.compressionQuality = 100;
+
+                TextureImporterPlatformSettings defaultSettings = importer.GetDefaultPlatformTextureSettings();
+                defaultSettings.maxTextureSize = 4096;
+                defaultSettings.textureCompression = TextureImporterCompression.CompressedHQ;
+                defaultSettings.compressionQuality = 100;
+                importer.SetPlatformTextureSettings(defaultSettings);
+
+                TextureImporterPlatformSettings standaloneSettings = importer.GetPlatformTextureSettings("Standalone");
+                standaloneSettings.overridden = true;
+                standaloneSettings.maxTextureSize = 4096;
+                standaloneSettings.textureCompression = TextureImporterCompression.CompressedHQ;
+                standaloneSettings.compressionQuality = 100;
+                importer.SetPlatformTextureSettings(standaloneSettings);
+
+                TextureImporterPlatformSettings androidSettings = importer.GetPlatformTextureSettings("Android");
+                androidSettings.overridden = true;
+                androidSettings.maxTextureSize = maxAndroidSize;
+                androidSettings.format = TextureImporterFormat.ASTC_4x4;
+                androidSettings.textureCompression = TextureImporterCompression.CompressedHQ;
+                androidSettings.compressionQuality = 100;
+                importer.SetPlatformTextureSettings(androidSettings);
+
+                importer.SaveAndReimport();
+                report.AppendLine($"  MAX_SHARP {spec.NewFileName} | Android={maxAndroidSize}px ASTC_4x4 | Trilinear | Aniso=8");
+            }
+
+            CreateOrUpdateEarthNightMaterial();
+            AssetDatabase.SaveAssets();
+            Debug.Log(report.ToString());
+            Debug.Log("[OrbitalTexture8kUpgradeTool] Applied Max Sharpness (4K ASTC_4x4 + Trilinear + Aniso 8) to 18 textures.");
+        }
+
         [MenuItem("ORBITAL/Materials/Create Or Update Earth Nightmap Material")]
         public static void CreateOrUpdateEarthNightMaterial()
         {

@@ -158,15 +158,19 @@ namespace ORBITAL.Integrations.Cardboard
         public void StartSubsystems()
         {
             Manager?.StartSubsystems();
+            OrbitalCardboardViewportScaler.ApplyFixedDiagonalViewportIfNeeded(force: true);
+            OrbitalCardboardViewportScaler.ApplyHeadTrackerSmoothing();
         }
 
         public void StopSubsystems()
         {
+            OrbitalCardboardViewportScaler.ResetAppliedCache();
             Manager?.StopSubsystems();
         }
 
         public void DeinitializeLoader()
         {
+            OrbitalCardboardViewportScaler.ResetAppliedCache();
             Manager?.DeinitializeLoader();
         }
 
@@ -176,11 +180,19 @@ namespace ORBITAL.Integrations.Cardboard
 
         public void SaveDeviceParams(string uri) => Api.SaveDeviceParams(uri);
 
-        public void ReloadDeviceParams() => Api.ReloadDeviceParams();
+        public void ReloadDeviceParams()
+        {
+            Api.ReloadDeviceParams();
+            OrbitalCardboardViewportScaler.ApplyHeadTrackerSmoothing();
+        }
 
         public void ScanDeviceParams() => Api.ScanDeviceParams();
 
-        public void UpdateScreenParams() => Api.UpdateScreenParams();
+        public void UpdateScreenParams()
+        {
+            Api.UpdateScreenParams();
+            OrbitalCardboardViewportScaler.ApplyFixedDiagonalViewportIfNeeded(force: false);
+        }
 
         public void Recenter() => Api.Recenter();
 
@@ -252,6 +264,58 @@ namespace ORBITAL.Integrations.Cardboard
         public bool IsCloseButtonPressed => false;
     }
 #endif
+
+    /// <summary>
+    /// High-clarity Android Direct Dual-Camera Stereo backend bypassing Google Cardboard native
+    /// barrel-distortion resampling while preserving the centralized VR session state machine.
+    /// </summary>
+    internal sealed class DirectSharpStereoXRBackend : IOrbitalCardboardXRBackend
+    {
+        private bool _hasActiveLoader;
+        private bool _isInitialized;
+
+        public bool IsPlatformSupported => true;
+        public bool HasXRManager => true;
+        public bool HasAnyActiveLoader => _hasActiveLoader;
+        public bool IsInitializationComplete => _isInitialized;
+        public bool IsActiveLoaderCardboard => _hasActiveLoader;
+        public string ActiveLoaderName => _hasActiveLoader ? "ORBITAL.DirectSharpStereoXR" : string.Empty;
+
+        public IEnumerator InitializeLoader()
+        {
+            _hasActiveLoader = true;
+            _isInitialized = true;
+            yield break;
+        }
+
+        public void StartSubsystems()
+        {
+            OrbitalCardboardViewportScaler.ApplySmoothRuntimeDisplaySettings();
+        }
+
+        public void StopSubsystems() { }
+
+        public void DeinitializeLoader()
+        {
+            _hasActiveLoader = false;
+            _isInitialized = false;
+        }
+
+        public bool HasDeviceParams() => true;
+        public bool HasNewDeviceParams() => false;
+        public void SaveDeviceParams(string uri) { }
+        public void ReloadDeviceParams() { }
+        public void ScanDeviceParams() { }
+        public void UpdateScreenParams() { }
+
+        public void Recenter()
+        {
+            ORBITAL.VR.OrbitalDirectStereoVRController.RequestRecenter();
+        }
+
+        public bool IsGearButtonPressed => false;
+        public bool IsCloseButtonPressed => false;
+    }
 
     /// <summary>
     /// Sole runtime owner of the Google Cardboard XR session lifecycle:
@@ -342,6 +406,9 @@ namespace ORBITAL.Integrations.Cardboard
 
         [Header("Persistence")]
         [SerializeField] private bool persistAcrossScenes = true;
+
+        [Header("Android Rendering Mode")]
+        [SerializeField] private bool useDirectSharpStereoOnAndroid = true;
 
         [Header("QR Configuration Timeouts")]
         [SerializeField, Range(1f, 30f)] private float qrActivityLaunchTimeoutSeconds = 5f;
@@ -489,6 +556,12 @@ namespace ORBITAL.Integrations.Cardboard
                     _backend = new EditorSimulatedCardboardXRBackend();
                     return _backend;
                 }
+#elif UNITY_ANDROID
+                if (Application.isPlaying && useDirectSharpStereoOnAndroid)
+                {
+                    _backend = new DirectSharpStereoXRBackend();
+                    return _backend;
+                }
 #endif
                 _backend = new GoogleCardboardXRBackend();
                 return _backend;
@@ -554,6 +627,7 @@ namespace ORBITAL.Integrations.Cardboard
             }
 
             _instance = this;
+            OrbitalCardboardViewportScaler.ApplySmoothRuntimeDisplaySettings();
 
             if (persistAcrossScenes && Application.isPlaying)
             {

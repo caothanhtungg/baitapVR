@@ -33,6 +33,12 @@ namespace ORBITAL.Editor
         public const string Nhom4QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_QA_2026-12-09_BuildSummary.txt";
         public const string Nhom4_8K_QaApkOutputPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_8K_QA_2026-12-09.apk";
         public const string Nhom4_8K_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_8K_QA_2026-12-09_BuildSummary.txt";
+        public const string Nhom4_47Inch_15x_QaApkOutputPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_47INCH_15X_QA_2026-12-10.apk";
+        public const string Nhom4_47Inch_15x_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_47INCH_15X_QA_2026-12-10_BuildSummary.txt";
+        public const string Nhom4_47Inch_MaxHd_QaApkOutputPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_47INCH_MAXHD_QA_2026-12-10.apk";
+        public const string Nhom4_47Inch_MaxHd_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_47INCH_MAXHD_QA_2026-12-10_BuildSummary.txt";
+        public const string Nhom4_SharpVr_QaApkOutputPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_VR_SHARP_2026-12-10.apk";
+        public const string Nhom4_SharpVr_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_VR_SHARP_2026-12-10_BuildSummary.txt";
 
         [MenuItem("ORBITAL/Build/Build Android Development QA APK")]
         public static void BuildDevelopmentQaFromMenu()
@@ -223,6 +229,81 @@ namespace ORBITAL.Editor
             {
                 EditorApplication.update -= runOnce;
                 RunDevelopmentQaBuild(Nhom4_8K_QaApkOutputPath, Nhom4_8K_QaBuildSummaryPath);
+            };
+            EditorApplication.update += runOnce;
+            EditorApplication.QueuePlayerLoopUpdate();
+        }
+
+        [MenuItem("ORBITAL/Build/Build NHOM4 4.7in 1.5x QA APK")]
+        public static void BuildNhom4_47Inch_15x_QaFromMenu()
+        {
+            string outDir = Path.GetDirectoryName(Nhom4_47Inch_15x_QaApkOutputPath);
+            if (!string.IsNullOrEmpty(outDir))
+            {
+                Directory.CreateDirectory(outDir);
+            }
+
+            if (File.Exists(Nhom4_47Inch_15x_QaBuildSummaryPath))
+            {
+                File.Delete(Nhom4_47Inch_15x_QaBuildSummaryPath);
+            }
+
+            Debug.Log("[ORBITAL Build] Scheduled NHOM4 4.7in 1.5x Android QA APK build...");
+            EditorApplication.CallbackFunction runOnce = null;
+            runOnce = () =>
+            {
+                EditorApplication.update -= runOnce;
+                RunDevelopmentQaBuild(Nhom4_47Inch_15x_QaApkOutputPath, Nhom4_47Inch_15x_QaBuildSummaryPath);
+            };
+            EditorApplication.update += runOnce;
+            EditorApplication.QueuePlayerLoopUpdate();
+        }
+
+        [MenuItem("ORBITAL/Build/Build NHOM4 4.7in MaxHD QA APK")]
+        public static void BuildNhom4_47Inch_MaxHd_QaFromMenu()
+        {
+            string outDir = Path.GetDirectoryName(Nhom4_47Inch_MaxHd_QaApkOutputPath);
+            if (!string.IsNullOrEmpty(outDir))
+            {
+                Directory.CreateDirectory(outDir);
+            }
+
+            if (File.Exists(Nhom4_47Inch_MaxHd_QaBuildSummaryPath))
+            {
+                File.Delete(Nhom4_47Inch_MaxHd_QaBuildSummaryPath);
+            }
+
+            Debug.Log("[ORBITAL Build] Scheduled NHOM4 4.7in MaxHD Android QA APK build...");
+            EditorApplication.CallbackFunction runOnce = null;
+            runOnce = () =>
+            {
+                EditorApplication.update -= runOnce;
+                RunDevelopmentQaBuild(Nhom4_47Inch_MaxHd_QaApkOutputPath, Nhom4_47Inch_MaxHd_QaBuildSummaryPath);
+            };
+            EditorApplication.update += runOnce;
+            EditorApplication.QueuePlayerLoopUpdate();
+        }
+
+        [MenuItem("ORBITAL/Build/Build NHOM4 Sharp VR QA APK")]
+        public static void BuildNhom4_SharpVr_QaFromMenu()
+        {
+            string outDir = Path.GetDirectoryName(Nhom4_SharpVr_QaApkOutputPath);
+            if (!string.IsNullOrEmpty(outDir))
+            {
+                Directory.CreateDirectory(outDir);
+            }
+
+            if (File.Exists(Nhom4_SharpVr_QaBuildSummaryPath))
+            {
+                File.Delete(Nhom4_SharpVr_QaBuildSummaryPath);
+            }
+
+            Debug.Log("[ORBITAL Build] Scheduled NHOM4 Sharp VR Android QA APK build...");
+            EditorApplication.CallbackFunction runOnce = null;
+            runOnce = () =>
+            {
+                EditorApplication.update -= runOnce;
+                RunDevelopmentQaBuild(Nhom4_SharpVr_QaApkOutputPath, Nhom4_SharpVr_QaBuildSummaryPath);
             };
             EditorApplication.update += runOnce;
             EditorApplication.QueuePlayerLoopUpdate();
