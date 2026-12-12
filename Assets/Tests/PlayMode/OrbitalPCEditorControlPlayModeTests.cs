@@ -311,7 +311,7 @@ namespace ORBITAL.Tests.PlayMode
 
             // 4. Enter Gameplay -> verify Gameplay/Interact on Enter, Xbox sticks, Keyboard look, and Recenter
             Button btnExplore = FindButtonByName("NutVaoKhamPha");
-            Button btnStandardMode = FindButtonByName("NutCheDoThuong");
+            Button btnStandardMode = FindButtonByName("NutCheDoThuong") ?? FindButtonByName("NutThuyetMinhAmThanh");
             Button btnExitVr = FindButtonByName("NutThoatVR");
             Assert.That(btnExplore, Is.Not.Null);
             Assert.That(btnStandardMode, Is.Not.Null);

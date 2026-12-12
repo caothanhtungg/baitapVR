@@ -67,8 +67,8 @@ MonoBehaviour:
     - "Tr\u1EE5c nghi\xEAng 26,7\xB0 gi\xFAp ch\xFAng ta chi\xEAm ng\u01B0\u1EE1ng
       r\xF5 c\u1EA5u tr\xFAc c\xE1c v\xF2ng \u0111ai t\u1EEB g\xF3c nh\xECn qu\u1EF9
       \u0111\u1EA1o."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.58575
+    optionalNarrationClip: {fileID: 8300000, guid: 9aa2941a7e619ba4bb667e510ac4b840, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.46, z: 3.85}
     planetLocalEulerAngles: {x: 0, y: 180, z: 0}
     dioramaScaleMultiplier: 1
@@ -96,8 +96,8 @@ MonoBehaviour:
       l\xE0 r\xE3nh Cassini r\u1ED9ng kho\u1EA3ng 4.800 km."
     - "D\xF9 \u0111\u01B0\u1EDDng k\xEDnh \u0111\u1EA1t 116.464 km, m\u1ED9t ng\xE0y
       t\u1EF1 quay tr\xEAn Sao Th\u1ED5 ch\u1EC9 d\xE0i kho\u1EA3ng 10,7 gi\u1EDD."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.9685
+    optionalNarrationClip: {fileID: 8300000, guid: f292037ada767744b80777dde986dfe2, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.42, z: 3.3}
     planetLocalEulerAngles: {x: 0, y: 245, z: 0}
     dioramaScaleMultiplier: 1.04
@@ -123,8 +123,8 @@ MonoBehaviour:
     - "Titan l\xE0 v\u1EC7 tinh duy nh\u1EA5t c\xF3 b\u1EA7u kh\xED quy\u1EC3n nit\u01A1
       d\xE0y \u0111\u1EB7c v\xE0 chu tr\xECnh m\u01B0a l\u1ECFng tr\xEAn b\u1EC1
       m\u1EB7t."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.958875
+    optionalNarrationClip: {fileID: 8300000, guid: e43476c5c9d747e478f299c8350bd927, type: 3}
     planetOffsetFromEye: {x: -0.34, y: 0.46, z: 3.65}
     planetLocalEulerAngles: {x: 0, y: 155, z: 0}
     dioramaScaleMultiplier: 0.94

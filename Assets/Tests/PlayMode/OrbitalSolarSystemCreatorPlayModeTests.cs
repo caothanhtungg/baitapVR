@@ -158,7 +158,8 @@ namespace ORBITAL.Tests.PlayMode
             {
                 TMP_Text label = buttons[i].GetComponentInChildren<TMP_Text>(true);
                 if (label == null) continue;
-                if (label.text.IndexOf("VÀO KHÁM PHÁ", StringComparison.OrdinalIgnoreCase) >= 0) explore = buttons[i];
+                if (label.text.IndexOf("BƯỚC VÀO HÀNH TRÌNH VR", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    label.text.IndexOf("VÀO KHÁM PHÁ", StringComparison.OrdinalIgnoreCase) >= 0) explore = buttons[i];
                 else if (label.text.IndexOf("THOÁT VR", StringComparison.OrdinalIgnoreCase) >= 0) exitVr = buttons[i];
             }
             return (explore, exitVr);
@@ -255,79 +256,66 @@ namespace ORBITAL.Tests.PlayMode
             }
             Assert.That(creatorCtrl.SelectedPlanetIndex, Is.EqualTo(3));
 
-            // 3. Adjust Orbit Radius (+3 taps via Xbox A) & Inclination (+3 taps via Xbox A) for Mars
+            // 3. Adjust Orbit Radius (tick 5x -> 1.50x) via Xbox A & verify Mars orbit expands with LineRenderer
             Transform marsVisual = hubCtrl.Planets[3].transform.Find("TrucNghieng/KhoiHinhAnh");
             Assert.That(marsVisual, Is.Not.Null);
             Vector3 marsOrigScale = marsVisual.localScale;
             float baseMarsRadius = orbitCtrl.GetPlanetEffectiveRadiusMeters(3);
 
-            for (int tap = 0; tap < 3; tap++)
-            {
-                if (tap > 0) yield return new WaitForSecondsRealtime(0.18f);
-                AimCameraAt(creatorPanel.RadiusPlusButton.transform.position);
-                detector.DetectOnce();
-                yield return null;
-                Press(gamepad.buttonSouth);
-                yield return null;
-                Release(gamepad.buttonSouth);
-                yield return null;
-            }
+            AimCameraAt(creatorPanel.RadiusTickButtons[3].transform.position);
+            detector.DetectOnce();
+            yield return null;
+            Press(gamepad.buttonSouth);
+            yield return null;
+            Release(gamepad.buttonSouth);
+            yield return null;
             Assert.That(orbitCtrl.GetPlanetEffectiveRadiusMeters(3), Is.GreaterThan(baseMarsRadius + 0.3f));
             Assert.That(orbitCtrl.GetOrbitPathLine(3).GetPosition(0).magnitude, Is.EqualTo(orbitCtrl.GetPlanetEffectiveRadiusMeters(3)).Within(0.001f));
 
-            for (int tap = 0; tap < 3; tap++)
-            {
-                yield return new WaitForSecondsRealtime(0.18f);
-                AimCameraAt(creatorPanel.InclinationPlusButton.transform.position);
-                detector.DetectOnce();
-                yield return null;
-                Press(gamepad.buttonSouth);
-                yield return null;
-                Release(gamepad.buttonSouth);
-                yield return null;
-            }
-            Assert.That(orbitCtrl.GetPlanetInclinationDegrees(3), Is.EqualTo(9f).Within(0.01f));
-            Assert.That(orbitCtrl.GetCurrentOrbitLocalPosition(3).y, Is.Not.EqualTo(0f));
+            // 4. Adjust combined Speed (tick 5x -> 5.0x) & Visual Scale (tick 2x -> 1.6x) for Mars
+            yield return new WaitForSecondsRealtime(0.18f);
+            AimCameraAt(creatorPanel.SpeedTickButtons[3].transform.position);
+            detector.DetectOnce();
+            yield return null;
+            Press(gamepad.buttonSouth);
+            yield return null;
+            Release(gamepad.buttonSouth);
+            yield return null;
+            Assert.That(orbitCtrl.GetPlanetOrbitSpeedMultiplier(3), Is.EqualTo(5f).Within(0.01f));
+            Assert.That(orbitCtrl.GetPlanetSpinSpeedMultiplier(3), Is.EqualTo(5f).Within(0.01f));
 
-            // 4. Lower Revolution Speed down to 0.00x (4 taps of -0.25x) -> verify Mars orbit freezes across frames!
-            for (int tap = 0; tap < 4; tap++)
-            {
-                if (tap > 0) yield return new WaitForSecondsRealtime(0.18f);
-                AimCameraAt(creatorPanel.OrbitSpeedMinusButton.transform.position);
-                detector.DetectOnce();
-                yield return null;
-                Press(gamepad.buttonSouth);
-                yield return null;
-                Release(gamepad.buttonSouth);
-                yield return null;
-            }
-            Assert.That(orbitCtrl.GetPlanetOrbitSpeedMultiplier(3), Is.EqualTo(0f).Within(0.001f));
+            yield return new WaitForSecondsRealtime(0.18f);
+            AimCameraAt(creatorPanel.ScaleTickButtons[2].transform.position);
+            detector.DetectOnce();
+            yield return null;
+            Press(gamepad.buttonSouth);
+            yield return null;
+            Release(gamepad.buttonSouth);
+            yield return null;
+            Assert.That(marsVisual.localScale.x, Is.GreaterThan(marsOrigScale.x * 1.4f));
 
-            // Also pause axial spin (4 taps of -0.25x => 0x) & verify Mars VisualMesh stops spinning while Earth keeps spinning
-            for (int tap = 0; tap < 4; tap++)
-            {
-                if (tap > 0) yield return new WaitForSecondsRealtime(0.18f);
-                AimCameraAt(creatorPanel.SpinSpeedMinusButton.transform.position);
-                detector.DetectOnce();
-                yield return null;
-                Press(gamepad.buttonSouth);
-                yield return null;
-                Release(gamepad.buttonSouth);
-                yield return null;
-            }
-            Assert.That(orbitCtrl.GetPlanetSpinSpeedMultiplier(3), Is.EqualTo(0f).Within(0.001f));
+            // 4b. Spawn a custom orbiting planet ("+ THÊM HÀNH TINH") & verify Reset ("ĐẶT LẠI") restores cleanly
+            yield return new WaitForSecondsRealtime(0.18f);
+            AimCameraAt(creatorPanel.AddPlanetButton.transform.position);
+            detector.DetectOnce();
+            yield return null;
+            Press(gamepad.buttonSouth);
+            yield return null;
+            Release(gamepad.buttonSouth);
+            yield return null;
+            Assert.That(orbitCtrl.CustomPlanetCount, Is.EqualTo(1));
 
-            float frozenAngle = orbitCtrl.GetCurrentOrbitAngle(3);
-            float frozenSpinY = marsVisual.localEulerAngles.y;
-            float earthAngleBefore = orbitCtrl.GetCurrentOrbitAngle(2);
-            for (int f = 0; f < 6; f++)
-            {
-                yield return null;
-            }
-            Assert.That(orbitCtrl.GetCurrentOrbitAngle(3), Is.EqualTo(frozenAngle).Within(0.0001f));
-            Assert.That(Mathf.DeltaAngle(frozenSpinY, marsVisual.localEulerAngles.y), Is.EqualTo(0f).Within(0.01f));
-            Assert.That(orbitCtrl.GetCurrentOrbitAngle(2), Is.Not.EqualTo(earthAngleBefore));
+            yield return new WaitForSecondsRealtime(0.18f);
+            AimCameraAt(creatorPanel.ResetAllButton.transform.position);
+            detector.DetectOnce();
+            yield return null;
+            Press(gamepad.buttonSouth);
+            yield return null;
+            Release(gamepad.buttonSouth);
+            yield return null;
+            Assert.That(orbitCtrl.CustomPlanetCount, Is.EqualTo(0));
             Assert.That(marsVisual.localScale, Is.EqualTo(marsOrigScale));
+            Assert.That(orbitCtrl.GetPlanetDesiredRadiusMultiplier(3), Is.EqualTo(1f).Within(0.001f));
 
             // 5. Press Xbox B (buttonEast) inside Creator -> returns to Solar System Hub (NOT VR Menu!)
             Press(gamepad.buttonEast);

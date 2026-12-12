@@ -2,6 +2,7 @@ using System;
 using ORBITAL.Gaze;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace ORBITAL.SolarSystem
 {
@@ -45,10 +46,46 @@ namespace ORBITAL.SolarSystem
         [Header("Navigation")]
         [SerializeField] private OrbitalGazeActionButton returnHubButton;
 
+        [Header("Workshop 3-Column Console Sliders & Actions (Optional)")]
+        [SerializeField] private OrbitalGazeActionButton[] radiusTickButtons = Array.Empty<OrbitalGazeActionButton>();
+        [SerializeField] private RectTransform radiusFillBar;
+        [SerializeField] private RectTransform radiusKnob;
+        [SerializeField] private OrbitalGazeActionButton[] speedTickButtons = Array.Empty<OrbitalGazeActionButton>();
+        [SerializeField] private RectTransform speedFillBar;
+        [SerializeField] private RectTransform speedKnob;
+        [SerializeField] private OrbitalGazeActionButton[] scaleTickButtons = Array.Empty<OrbitalGazeActionButton>();
+        [SerializeField] private RectTransform scaleFillBar;
+        [SerializeField] private RectTransform scaleKnob;
+        [SerializeField] private TMP_Text scaleValueText;
+        [SerializeField] private OrbitalGazeActionButton addPlanetButton;
+        [SerializeField] private OrbitalGazeActionButton resetAllButton;
+
+        [Header("Optional uGUI Sliders (Synced Without Notify)")]
+        [SerializeField] private Slider radiusSlider;
+        [SerializeField] private Slider speedSlider;
+        [SerializeField] private Slider scaleSlider;
+
+        private static readonly float[] RadiusTickValues = { 0.75f, 1.0f, 1.25f, 1.50f };
+        private static readonly float[] SpeedTickValues = { 0.5f, 1.0f, 2.0f, 5.0f };
+        private static readonly float[] ScaleTickValues = { 0.5f, 1.0f, 1.6f, 2.2f };
+
         private bool _isSubscribed;
+        private bool _isSyncingUI;
+        private ORBITAL.UI.VRUIAnimator _panelAnimator;
 
         public GameObject PanelRoot => panelRoot;
-        public bool IsOpen => panelRoot != null ? panelRoot.activeSelf : gameObject.activeSelf;
+        public bool IsOpen
+        {
+            get
+            {
+                ResolveAnimator();
+                if (_panelAnimator != null && Application.isPlaying)
+                {
+                    return _panelAnimator.IsVisible;
+                }
+                return panelRoot != null ? panelRoot.activeSelf : gameObject.activeSelf;
+            }
+        }
 
         public TMP_Text TitleText => titleText;
         public TMP_Text SelectedPlanetBannerText => selectedPlanetBannerText;
@@ -73,12 +110,27 @@ namespace ORBITAL.SolarSystem
         public TMP_Text SpinSpeedValueText => spinSpeedValueText;
 
         public OrbitalGazeActionButton ReturnHubButton => returnHubButton;
+        public OrbitalGazeActionButton[] RadiusTickButtons => radiusTickButtons ?? Array.Empty<OrbitalGazeActionButton>();
+        public OrbitalGazeActionButton[] SpeedTickButtons => speedTickButtons ?? Array.Empty<OrbitalGazeActionButton>();
+        public OrbitalGazeActionButton[] ScaleTickButtons => scaleTickButtons ?? Array.Empty<OrbitalGazeActionButton>();
+        public TMP_Text ScaleValueText => scaleValueText;
+        public OrbitalGazeActionButton AddPlanetButton => addPlanetButton;
+        public OrbitalGazeActionButton ResetAllButton => resetAllButton;
+        public Slider RadiusSlider => radiusSlider;
+        public Slider SpeedSlider => speedSlider;
+        public Slider ScaleSlider => scaleSlider;
+        public bool IsSyncingUI => _isSyncingUI;
 
         public event Action<int> OnPlanetSelectedRequested;
         public event Action<int> OnRadiusStepRequested;
         public event Action<int> OnInclinationStepRequested;
         public event Action<int> OnOrbitSpeedStepRequested;
         public event Action<int> OnSpinSpeedStepRequested;
+        public event Action<float> OnRadiusAbsoluteRequested;
+        public event Action<float> OnSpeedAbsoluteRequested;
+        public event Action<float> OnScaleAbsoluteRequested;
+        public event Action OnSpawnCustomPlanetRequested;
+        public event Action OnResetAllRequested;
         public event Action OnReturnToHubRequested;
 
         private void Awake()
@@ -107,7 +159,45 @@ namespace ORBITAL.SolarSystem
             OnInclinationStepRequested = null;
             OnOrbitSpeedStepRequested = null;
             OnSpinSpeedStepRequested = null;
+            OnRadiusAbsoluteRequested = null;
+            OnSpeedAbsoluteRequested = null;
+            OnScaleAbsoluteRequested = null;
+            OnSpawnCustomPlanetRequested = null;
+            OnResetAllRequested = null;
             OnReturnToHubRequested = null;
+        }
+
+        public void ConfigureWorkshopControls(
+            OrbitalGazeActionButton[] radiusTicks,
+            RectTransform radiusFill,
+            RectTransform radiusKnobRect,
+            OrbitalGazeActionButton[] speedTicks,
+            RectTransform speedFill,
+            RectTransform speedKnobRect,
+            OrbitalGazeActionButton[] scaleTicks,
+            RectTransform scaleFill,
+            RectTransform scaleKnobRect,
+            TMP_Text txtScaleValue,
+            OrbitalGazeActionButton btnAddPlanet,
+            OrbitalGazeActionButton btnResetAll)
+        {
+            Unsubscribe();
+            radiusTickButtons = radiusTicks ?? Array.Empty<OrbitalGazeActionButton>();
+            radiusFillBar = radiusFill;
+            radiusKnob = radiusKnobRect;
+            speedTickButtons = speedTicks ?? Array.Empty<OrbitalGazeActionButton>();
+            speedFillBar = speedFill;
+            speedKnob = speedKnobRect;
+            scaleTickButtons = scaleTicks ?? Array.Empty<OrbitalGazeActionButton>();
+            scaleFillBar = scaleFill;
+            scaleKnob = scaleKnobRect;
+            scaleValueText = txtScaleValue;
+            addPlanetButton = btnAddPlanet;
+            resetAllButton = btnResetAll;
+            if (isActiveAndEnabled)
+            {
+                Subscribe();
+            }
         }
 
         public void ConfigureReferences(
@@ -175,6 +265,18 @@ namespace ORBITAL.SolarSystem
             SetPanelVisible(false);
         }
 
+        public void ConfigureSliders(Slider radius, Slider speed, Slider scale)
+        {
+            Unsubscribe();
+            radiusSlider = radius;
+            speedSlider = speed;
+            scaleSlider = scale;
+            if (isActiveAndEnabled)
+            {
+                Subscribe();
+            }
+        }
+
         public void UpdateDisplay(
             int selectedIndex,
             OrbitalPlanetDefinition def,
@@ -184,52 +286,175 @@ namespace ORBITAL.SolarSystem
             float orbitSpeedMultiplier,
             float spinSpeedMultiplier)
         {
-            if (planetButtons != null)
+            _isSyncingUI = true;
+            try
             {
-                for (int i = 0; i < planetButtons.Length; i++)
+                if (planetButtons != null)
                 {
-                    if (planetButtons[i] != null)
+                    for (int i = 0; i < planetButtons.Length; i++)
                     {
-                        planetButtons[i].SetSelected(i == selectedIndex);
+                        if (planetButtons[i] != null)
+                        {
+                            planetButtons[i].SetSelected(i == selectedIndex);
+                        }
+                    }
+                }
+
+                if (selectedPlanetBannerText != null && def != null)
+                {
+                    selectedPlanetBannerText.text = $"Đang tùy chỉnh: {def.VietnameseName} ({def.InternationalName} — Hành tinh thứ {def.OrderFromSun})";
+                }
+
+                if (radiusValueText != null)
+                {
+                    radiusValueText.text = $"{desiredRadiusMultiplier:0.00}x ({effectiveRadiusMeters:0.00} m)";
+                }
+
+                if (inclinationValueText != null)
+                {
+                    string sign = inclinationDeg > 0.05f ? "+" : string.Empty;
+                    inclinationValueText.text = $"{sign}{inclinationDeg:0.#}°";
+                }
+
+                if (orbitSpeedValueText != null)
+                {
+                    orbitSpeedValueText.text = orbitSpeedMultiplier <= 0.001f
+                        ? "0,00x (Tạm dừng)"
+                        : $"{orbitSpeedMultiplier:0.00}x";
+                }
+
+                if (spinSpeedValueText != null)
+                {
+                    spinSpeedValueText.text = spinSpeedMultiplier <= 0.001f
+                        ? "0,00x (Tạm dừng)"
+                        : $"{spinSpeedMultiplier:0.00}x";
+                }
+
+                UpdateStepButtonStates(
+                    desiredRadiusMultiplier,
+                    inclinationDeg,
+                    orbitSpeedMultiplier,
+                    spinSpeedMultiplier);
+            }
+            finally
+            {
+                _isSyncingUI = false;
+            }
+        }
+
+        public void UpdateWorkshopVisuals(
+            float radiusMult,
+            float speedMult,
+            float scaleMult,
+            int customPlanetCount,
+            int maxCustomPlanets)
+        {
+            _isSyncingUI = true;
+            try
+            {
+                if (scaleValueText != null)
+                {
+                    scaleValueText.text = $"{scaleMult:0.0#}x";
+                }
+
+                UpdateSliderVisual(radiusFillBar, radiusKnob, radiusTickButtons, RadiusTickValues, radiusMult, radiusSlider);
+                UpdateSliderVisual(speedFillBar, speedKnob, speedTickButtons, SpeedTickValues, speedMult, speedSlider);
+                UpdateSliderVisual(scaleFillBar, scaleKnob, scaleTickButtons, ScaleTickValues, scaleMult, scaleSlider);
+
+                if (addPlanetButton != null)
+                {
+                    bool canSpawn = customPlanetCount < maxCustomPlanets;
+                    addPlanetButton.SetInteractable(canSpawn);
+                    if (!canSpawn)
+                    {
+                        addPlanetButton.SetLabel($"ĐÃ ĐẠT TỐI ĐA ({customPlanetCount}/{maxCustomPlanets})");
+                    }
+                    else if (customPlanetCount > 0)
+                    {
+                        addPlanetButton.SetLabel($"+ THÊM HÀNH TINH ({customPlanetCount}/{maxCustomPlanets})");
+                    }
+                    else
+                    {
+                        addPlanetButton.SetLabel("+ THÊM HÀNH TINH");
                     }
                 }
             }
-
-            if (selectedPlanetBannerText != null && def != null)
+            finally
             {
-                selectedPlanetBannerText.text = $"Đang tùy chỉnh: {def.VietnameseName} ({def.InternationalName} — Hành tinh thứ {def.OrderFromSun})";
+                _isSyncingUI = false;
+            }
+        }
+
+        private static void UpdateSliderVisual(
+            RectTransform fillBar,
+            RectTransform knob,
+            OrbitalGazeActionButton[] ticks,
+            float[] tickValues,
+            float currentValue,
+            Slider optionalSlider)
+        {
+            float normalized = EvaluatePiecewiseNormalized(tickValues, currentValue);
+            const float trackWidth = 540f;
+            float fillWidth = Mathf.Clamp(normalized * trackWidth, 0f, trackWidth);
+
+            if (optionalSlider != null)
+            {
+                optionalSlider.SetValueWithoutNotify(currentValue);
+            }
+            if (fillBar != null)
+            {
+                fillBar.sizeDelta = new Vector2(fillWidth, fillBar.sizeDelta.y);
+            }
+            if (knob != null)
+            {
+                knob.anchoredPosition = new Vector2(-trackWidth * 0.5f + fillWidth, 0f);
             }
 
-            if (radiusValueText != null)
+            if (ticks != null && tickValues != null)
             {
-                radiusValueText.text = $"{desiredRadiusMultiplier:0.00}x ({effectiveRadiusMeters:0.00} m)";
+                int nearest = 0;
+                float bestDist = float.MaxValue;
+                for (int i = 0; i < tickValues.Length; i++)
+                {
+                    float d = Mathf.Abs(tickValues[i] - currentValue);
+                    if (d < bestDist)
+                    {
+                        bestDist = d;
+                        nearest = i;
+                    }
+                }
+
+                for (int i = 0; i < ticks.Length; i++)
+                {
+                    if (ticks[i] != null)
+                    {
+                        ticks[i].SetSelected(i == nearest);
+                    }
+                }
+            }
+        }
+
+        private static float EvaluatePiecewiseNormalized(float[] ticks, float value)
+        {
+            if (ticks == null || ticks.Length < 2)
+            {
+                return 0f;
             }
 
-            if (inclinationValueText != null)
-            {
-                string sign = inclinationDeg > 0.05f ? "+" : string.Empty;
-                inclinationValueText.text = $"{sign}{inclinationDeg:0.#}°";
-            }
+            if (value <= ticks[0]) return 0f;
+            if (value >= ticks[ticks.Length - 1]) return 1f;
 
-            if (orbitSpeedValueText != null)
+            float segWidth = 1f / (ticks.Length - 1);
+            for (int i = 0; i < ticks.Length - 1; i++)
             {
-                orbitSpeedValueText.text = orbitSpeedMultiplier <= 0.001f
-                    ? "0,00x (Tạm dừng)"
-                    : $"{orbitSpeedMultiplier:0.00}x";
+                if (value >= ticks[i] && value <= ticks[i + 1])
+                {
+                    float denom = Mathf.Max(0.0001f, ticks[i + 1] - ticks[i]);
+                    float localT = (value - ticks[i]) / denom;
+                    return (i + localT) * segWidth;
+                }
             }
-
-            if (spinSpeedValueText != null)
-            {
-                spinSpeedValueText.text = spinSpeedMultiplier <= 0.001f
-                    ? "0,00x (Tạm dừng)"
-                    : $"{spinSpeedMultiplier:0.00}x";
-            }
-
-            UpdateStepButtonStates(
-                desiredRadiusMultiplier,
-                inclinationDeg,
-                orbitSpeedMultiplier,
-                spinSpeedMultiplier);
+            return 0f;
         }
 
         private void UpdateStepButtonStates(
@@ -255,9 +480,34 @@ namespace ORBITAL.SolarSystem
         private void SetPanelVisible(bool visible)
         {
             GameObject target = panelRoot != null ? panelRoot : gameObject;
-            if (target != null && target.activeSelf != visible)
+            if (target == null)
+            {
+                return;
+            }
+
+            ResolveAnimator();
+            if (_panelAnimator != null && Application.isPlaying)
+            {
+                if (visible) _panelAnimator.ShowPanel();
+                else _panelAnimator.HidePanel();
+                return;
+            }
+
+            if (target.activeSelf != visible)
             {
                 target.SetActive(visible);
+            }
+        }
+
+        private void ResolveAnimator()
+        {
+            if (_panelAnimator == null)
+            {
+                GameObject target = panelRoot != null ? panelRoot : gameObject;
+                if (target != null)
+                {
+                    _panelAnimator = target.GetComponent<ORBITAL.UI.VRUIAnimator>();
+                }
             }
         }
 
@@ -289,6 +539,14 @@ namespace ORBITAL.SolarSystem
             if (spinSpeedMinusButton != null) spinSpeedMinusButton.OnActivated += HandleSpinSpeedMinus;
             if (spinSpeedPlusButton != null) spinSpeedPlusButton.OnActivated += HandleSpinSpeedPlus;
             if (returnHubButton != null) returnHubButton.OnActivated += HandleReturnHubClicked;
+            if (addPlanetButton != null) addPlanetButton.OnActivated += HandleAddPlanetClicked;
+            if (resetAllButton != null) resetAllButton.OnActivated += HandleResetAllClicked;
+            SubscribeTickButtons(radiusTickButtons, HandleRadiusTickClicked);
+            SubscribeTickButtons(speedTickButtons, HandleSpeedTickClicked);
+            SubscribeTickButtons(scaleTickButtons, HandleScaleTickClicked);
+            if (radiusSlider != null) radiusSlider.onValueChanged.AddListener(HandleRadiusSliderChanged);
+            if (speedSlider != null) speedSlider.onValueChanged.AddListener(HandleSpeedSliderChanged);
+            if (scaleSlider != null) scaleSlider.onValueChanged.AddListener(HandleScaleSliderChanged);
 
             _isSubscribed = true;
         }
@@ -321,13 +579,91 @@ namespace ORBITAL.SolarSystem
             if (spinSpeedMinusButton != null) spinSpeedMinusButton.OnActivated -= HandleSpinSpeedMinus;
             if (spinSpeedPlusButton != null) spinSpeedPlusButton.OnActivated -= HandleSpinSpeedPlus;
             if (returnHubButton != null) returnHubButton.OnActivated -= HandleReturnHubClicked;
+            if (addPlanetButton != null) addPlanetButton.OnActivated -= HandleAddPlanetClicked;
+            if (resetAllButton != null) resetAllButton.OnActivated -= HandleResetAllClicked;
+            UnsubscribeTickButtons(radiusTickButtons, HandleRadiusTickClicked);
+            UnsubscribeTickButtons(speedTickButtons, HandleSpeedTickClicked);
+            UnsubscribeTickButtons(scaleTickButtons, HandleScaleTickClicked);
+            if (radiusSlider != null) radiusSlider.onValueChanged.RemoveListener(HandleRadiusSliderChanged);
+            if (speedSlider != null) speedSlider.onValueChanged.RemoveListener(HandleSpeedSliderChanged);
+            if (scaleSlider != null) scaleSlider.onValueChanged.RemoveListener(HandleScaleSliderChanged);
 
             _isSubscribed = false;
         }
 
+        private static void SubscribeTickButtons(OrbitalGazeActionButton[] ticks, Action<OrbitalGazeActionButton> handler)
+        {
+            if (ticks == null) return;
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                if (ticks[i] != null) ticks[i].OnButtonActivated += handler;
+            }
+        }
+
+        private static void UnsubscribeTickButtons(OrbitalGazeActionButton[] ticks, Action<OrbitalGazeActionButton> handler)
+        {
+            if (ticks == null) return;
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                if (ticks[i] != null) ticks[i].OnButtonActivated -= handler;
+            }
+        }
+
+        private void HandleRadiusSliderChanged(float value)
+        {
+            if (_isSyncingUI) return;
+            OnRadiusAbsoluteRequested?.Invoke(value);
+        }
+
+        private void HandleSpeedSliderChanged(float value)
+        {
+            if (_isSyncingUI) return;
+            OnSpeedAbsoluteRequested?.Invoke(value);
+        }
+
+        private void HandleScaleSliderChanged(float value)
+        {
+            if (_isSyncingUI) return;
+            OnScaleAbsoluteRequested?.Invoke(value);
+        }
+
+        private void HandleRadiusTickClicked(OrbitalGazeActionButton btn)
+        {
+            if (_isSyncingUI) return;
+            int idx = IndexOfButton(radiusTickButtons, btn);
+            if (idx >= 0 && idx < RadiusTickValues.Length) OnRadiusAbsoluteRequested?.Invoke(RadiusTickValues[idx]);
+        }
+
+        private void HandleSpeedTickClicked(OrbitalGazeActionButton btn)
+        {
+            if (_isSyncingUI) return;
+            int idx = IndexOfButton(speedTickButtons, btn);
+            if (idx >= 0 && idx < SpeedTickValues.Length) OnSpeedAbsoluteRequested?.Invoke(SpeedTickValues[idx]);
+        }
+
+        private void HandleScaleTickClicked(OrbitalGazeActionButton btn)
+        {
+            if (_isSyncingUI) return;
+            int idx = IndexOfButton(scaleTickButtons, btn);
+            if (idx >= 0 && idx < ScaleTickValues.Length) OnScaleAbsoluteRequested?.Invoke(ScaleTickValues[idx]);
+        }
+
+        private static int IndexOfButton(OrbitalGazeActionButton[] buttons, OrbitalGazeActionButton target)
+        {
+            if (buttons == null) return -1;
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                if (ReferenceEquals(buttons[i], target)) return i;
+            }
+            return -1;
+        }
+
+        private void HandleAddPlanetClicked() { if (!_isSyncingUI) OnSpawnCustomPlanetRequested?.Invoke(); }
+        private void HandleResetAllClicked() { if (!_isSyncingUI) OnResetAllRequested?.Invoke(); }
+
         private void HandlePlanetButtonClicked(OrbitalGazeActionButton clickedButton)
         {
-            if (planetButtons == null)
+            if (_isSyncingUI || planetButtons == null)
             {
                 return;
             }
@@ -342,15 +678,15 @@ namespace ORBITAL.SolarSystem
             }
         }
 
-        private void HandleRadiusMinus() => OnRadiusStepRequested?.Invoke(-1);
-        private void HandleRadiusPlus() => OnRadiusStepRequested?.Invoke(+1);
-        private void HandleInclinationMinus() => OnInclinationStepRequested?.Invoke(-1);
-        private void HandleInclinationPlus() => OnInclinationStepRequested?.Invoke(+1);
-        private void HandleOrbitSpeedMinus() => OnOrbitSpeedStepRequested?.Invoke(-1);
-        private void HandleOrbitSpeedPlus() => OnOrbitSpeedStepRequested?.Invoke(+1);
-        private void HandleSpinSpeedMinus() => OnSpinSpeedStepRequested?.Invoke(-1);
-        private void HandleSpinSpeedPlus() => OnSpinSpeedStepRequested?.Invoke(+1);
-        private void HandleReturnHubClicked() => OnReturnToHubRequested?.Invoke();
+        private void HandleRadiusMinus() { if (!_isSyncingUI) OnRadiusStepRequested?.Invoke(-1); }
+        private void HandleRadiusPlus() { if (!_isSyncingUI) OnRadiusStepRequested?.Invoke(+1); }
+        private void HandleInclinationMinus() { if (!_isSyncingUI) OnInclinationStepRequested?.Invoke(-1); }
+        private void HandleInclinationPlus() { if (!_isSyncingUI) OnInclinationStepRequested?.Invoke(+1); }
+        private void HandleOrbitSpeedMinus() { if (!_isSyncingUI) OnOrbitSpeedStepRequested?.Invoke(-1); }
+        private void HandleOrbitSpeedPlus() { if (!_isSyncingUI) OnOrbitSpeedStepRequested?.Invoke(+1); }
+        private void HandleSpinSpeedMinus() { if (!_isSyncingUI) OnSpinSpeedStepRequested?.Invoke(-1); }
+        private void HandleSpinSpeedPlus() { if (!_isSyncingUI) OnSpinSpeedStepRequested?.Invoke(+1); }
+        private void HandleReturnHubClicked() { if (!_isSyncingUI) OnReturnToHubRequested?.Invoke(); }
 
 #if UNITY_EDITOR
         internal void InvokeAwakeForEditModeTests() => Awake();

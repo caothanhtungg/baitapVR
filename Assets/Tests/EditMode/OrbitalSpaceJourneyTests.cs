@@ -425,7 +425,7 @@ namespace ORBITAL.Tests.EditMode
             Assert.That(journeyCtrl.CurrentViewpointIndex, Is.EqualTo(0));
             Assert.That(hud.DestinationTitleText.text, Is.EqualTo("Hành trình tới Trái Đất"));
             Assert.That(issSlotGo.activeSelf, Is.False, "ISS stays inactive until Earth Science viewpoint.");
-            Assert.That(audioBtn.Interactable, Is.False, "Optional narration clip is null => gracefully disabled subtitle mode.");
+            Assert.That(audioBtn.Interactable, Is.True, "Earth narration clip is bound => audio toggle button is enabled.");
             Assert.DoesNotThrow(() => journeyCtrl.ToggleNarrationPlayback());
 
             // 2. Activate Topic 3 (Science) -> ISS prop activates on demand & rover remains inactive

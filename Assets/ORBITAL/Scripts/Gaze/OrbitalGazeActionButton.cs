@@ -35,6 +35,7 @@ namespace ORBITAL.Gaze
         private bool _hasCapturedBaseScale;
         private bool _isHovered;
         private Button _subscribedButton;
+        private bool _externalScaleControl;
         private int _lastActivatedFrame = -1;
         private float _lastActivatedUnscaledTime = -10f;
 
@@ -46,6 +47,9 @@ namespace ORBITAL.Gaze
 
         public event Action OnActivated;
         public event Action<OrbitalGazeActionButton> OnButtonActivated;
+        public event Action<bool> OnHoverChanged;
+
+        public void SetExternalScaleControl(bool enabled) => _externalScaleControl = enabled;
 
         private void Awake()
         {
@@ -76,6 +80,7 @@ namespace ORBITAL.Gaze
             UnsubscribePointerButton();
             OnActivated = null;
             OnButtonActivated = null;
+            OnHoverChanged = null;
         }
 
         public void ConfigureVisuals(
@@ -146,6 +151,7 @@ namespace ORBITAL.Gaze
             CaptureBaseScale();
             _isHovered = true;
             ApplyVisualState();
+            OnHoverChanged?.Invoke(true);
         }
 
         public void OnGazeExit()
@@ -157,6 +163,7 @@ namespace ORBITAL.Gaze
 
             _isHovered = false;
             ApplyVisualState();
+            OnHoverChanged?.Invoke(false);
         }
 
         public void OnGazeActivate()
@@ -185,8 +192,13 @@ namespace ORBITAL.Gaze
                 _lastActivatedUnscaledTime = now;
             }
 
+            bool wasHovered = _isHovered;
             _isHovered = false;
             ApplyVisualState();
+            if (wasHovered)
+            {
+                OnHoverChanged?.Invoke(false);
+            }
             OnActivated?.Invoke();
             OnButtonActivated?.Invoke(this);
         }
@@ -261,7 +273,7 @@ namespace ORBITAL.Gaze
                 }
             }
 
-            if (_hasCapturedBaseScale)
+            if (_hasCapturedBaseScale && !_externalScaleControl)
             {
                 float scaleFactor = (_isHovered && interactable) ? hoverScaleMultiplier : 1f;
                 transform.localScale = _baseScale * scaleFactor;

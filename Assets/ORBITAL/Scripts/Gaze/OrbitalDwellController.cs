@@ -219,6 +219,12 @@ namespace ORBITAL.Gaze
             _hasLatchedTarget && _currentTarget.IsValid && _currentTarget.TargetId == _latchedTargetId;
 
         /// <summary>
+        /// Explicit single-trigger-per-hover lock state for Gaze dwell.
+        /// Remains true until gaze exits the current target.
+        /// </summary>
+        public bool HasTriggeredThisHover => IsCurrentTargetLatched;
+
+        /// <summary>
         /// True when any target currently holds an active re-entry latch (including while disengaging).
         /// </summary>
         public bool HasActiveLatch => _hasLatchedTarget;

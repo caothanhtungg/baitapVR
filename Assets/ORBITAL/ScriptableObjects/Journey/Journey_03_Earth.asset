@@ -56,8 +56,8 @@ MonoBehaviour:
     - "B\u1EA1n c\xF3 th\u1EC3 chuy\u1EC3n \u0111\u1ED5i ch\u1EBF \u0111\u1ED9 Ban
       ng\xE0y (Daymap) / Ban \u0111\xEAm (Nightmap) \u1EDF n\xFAt ph\xEDa tr\xEAn
       b\u1EA3ng."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.12375
+    optionalNarrationClip: {fileID: 8300000, guid: fb108a5735b7308488dcd74ef6a6f1db, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.44, z: 3.35}
     planetLocalEulerAngles: {x: 0, y: 190, z: 0}
     dioramaScaleMultiplier: 1
@@ -85,8 +85,8 @@ MonoBehaviour:
     - "T\u1EA7ng kh\xED quy\u1EC3n m\u1ECFng b\u1EA3o v\u1EC7 b\u1EC1 m\u1EB7t kh\u1ECFi
       ph\u1EA7n l\u1EDBn thi\xEAn th\u1EA1ch nh\u1ECF v\xE0 b\u1EE9c x\u1EA1 c\u1EF1c
       t\xEDm."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.84275
+    optionalNarrationClip: {fileID: 8300000, guid: 12ea0601f81dfb444a28485cad8f70d6, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.4, z: 2.74}
     planetLocalEulerAngles: {x: 8, y: 275, z: 0}
     dioramaScaleMultiplier: 1.08
@@ -114,8 +114,8 @@ MonoBehaviour:
       Qu\u1ED1c t\u1EBF (ISS) b\xEAn ph\u1EA3i."
     - "ISS l\xE0 ph\xF2ng th\xED nghi\u1EC7m vi tr\u1ECDng l\u1EF1c bay quanh Tr\xE1i
       \u0110\u1EA5t v\u1EDBi v\u1EADn t\u1ED1c kho\u1EA3ng 7,66 km/gi\xE2y."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 7.06225
+    optionalNarrationClip: {fileID: 8300000, guid: 940ea57bfe026674e90faf5d3529fb9c, type: 3}
     planetOffsetFromEye: {x: -0.34, y: 0.44, z: 3.38}
     planetLocalEulerAngles: {x: 4, y: 160, z: 0}
     dioramaScaleMultiplier: 0.96

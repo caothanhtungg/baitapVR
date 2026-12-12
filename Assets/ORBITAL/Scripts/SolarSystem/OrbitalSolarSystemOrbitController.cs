@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ORBITAL.SolarSystem
@@ -7,8 +8,8 @@ namespace ORBITAL.SolarSystem
     /// Single centralized Update driver advancing orbital revolution and independent axial spin
     /// for all eight Solar System planets with zero per-frame allocations.
     /// Supports runtime-only Creator overrides (orbital radius, orbital inclination, revolution speed,
-    /// and axial spin speed per planet) while strictly preserving planet order, sizes, immutable assets,
-    /// central Sun stability, and non-crossing safe orbital clearance.
+    /// axial spin speed, visual scale per planet, and temporary custom orbiting planets) while strictly preserving
+    /// planet order, immutable assets, central Sun stability, and non-crossing safe orbital clearance.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class OrbitalSolarSystemOrbitController : MonoBehaviour
@@ -18,7 +19,10 @@ namespace ORBITAL.SolarSystem
         public const float MinInclinationOffsetDeg = -15f;
         public const float MaxInclinationOffsetDeg = 15f;
         public const float MinSpeedMultiplier = 0f;
-        public const float MaxSpeedMultiplier = 3f;
+        public const float MaxSpeedMultiplier = 5f;
+        public const float MinVisualScaleMultiplier = 0.50f;
+        public const float MaxVisualScaleMultiplier = 2.20f;
+        public const int MaxCustomPlanets = 4;
 
         private const float MinInnerSafeRadiusMeters = 1.00f;
         private const float MaxOuterSafeRadiusMeters = 9.45f;
@@ -27,6 +31,38 @@ namespace ORBITAL.SolarSystem
 
         private static readonly float[] UnitOrbitSin = BuildUnitCircleTable(OrbitLineSegments, useSin: true);
         private static readonly float[] UnitOrbitCos = BuildUnitCircleTable(OrbitLineSegments, useSin: false);
+
+        public readonly struct PlanetInitialDefaults
+        {
+            public float BaseOrbitRadiusMeters { get; }
+            public float InitialOrbitAngleDegrees { get; }
+            public float DefaultRadiusMultiplier { get; }
+            public float DefaultInclinationDeg { get; }
+            public float DefaultOrbitSpeedMultiplier { get; }
+            public float DefaultSpinSpeedMultiplier { get; }
+            public float DefaultVisualScaleMultiplier { get; }
+            public Vector3 BaseVisualScale { get; }
+
+            public PlanetInitialDefaults(
+                float baseOrbitRadiusMeters,
+                float initialOrbitAngleDegrees,
+                Vector3 baseVisualScale,
+                float defaultRadiusMultiplier = 1f,
+                float defaultInclinationDeg = 0f,
+                float defaultOrbitSpeedMultiplier = 1f,
+                float defaultSpinSpeedMultiplier = 1f,
+                float defaultVisualScaleMultiplier = 1f)
+            {
+                BaseOrbitRadiusMeters = baseOrbitRadiusMeters;
+                InitialOrbitAngleDegrees = initialOrbitAngleDegrees;
+                BaseVisualScale = baseVisualScale;
+                DefaultRadiusMultiplier = defaultRadiusMultiplier;
+                DefaultInclinationDeg = defaultInclinationDeg;
+                DefaultOrbitSpeedMultiplier = defaultOrbitSpeedMultiplier;
+                DefaultSpinSpeedMultiplier = defaultSpinSpeedMultiplier;
+                DefaultVisualScaleMultiplier = defaultVisualScaleMultiplier;
+            }
+        }
 
         [Serializable]
         public struct PlanetOrbitEntry
@@ -50,6 +86,27 @@ namespace ORBITAL.SolarSystem
         [SerializeField, Range(0f, 5f)] private float spinSpeedMultiplier = 1f;
         [SerializeField] private bool isPaused;
 
+        private sealed class CustomPlanetEntry
+        {
+            public GameObject Root;
+            public Transform Visual;
+            public LineRenderer OrbitLine;
+            public Material PlanetMat;
+            public Material LineMat;
+            public float OrbitRadius;
+            public float OrbitAngleDeg;
+            public float AngularSpeedDegPerSec;
+            public float SpinSpeedDegPerSec;
+        }
+
+        private static readonly Color[] CustomPlanetColors =
+        {
+            new Color(0.22f, 0.80f, 0.96f, 1f),
+            new Color(0.66f, 0.45f, 0.96f, 1f),
+            new Color(0.96f, 0.68f, 0.25f, 1f),
+            new Color(0.24f, 0.88f, 0.62f, 1f)
+        };
+
         // Strictly runtime-only in-memory overrides (never persisted across sessions)
         private float[] _orbitAnglesDeg = Array.Empty<float>();
         private float[] _desiredRadiusMultipliers = Array.Empty<float>();
@@ -59,8 +116,13 @@ namespace ORBITAL.SolarSystem
         private float[] _sinInclinations = Array.Empty<float>();
         private float[] _planetOrbitSpeedMultipliers = Array.Empty<float>();
         private float[] _planetSpinSpeedMultipliers = Array.Empty<float>();
+        private float[] _planetScaleMultipliers = Array.Empty<float>();
+        private Vector3[] _baseVisualScales = Array.Empty<Vector3>();
+        private PlanetInitialDefaults[] _initialDefaults = Array.Empty<PlanetInitialDefaults>();
+        private readonly List<CustomPlanetEntry> _customPlanets = new List<CustomPlanetEntry>(MaxCustomPlanets);
         private Vector3[] _cachedLinePositions;
         private bool _anglesInitialized;
+        private bool _hasCachedInitialDefaults;
 
         public bool IsPaused
         {
@@ -72,11 +134,26 @@ namespace ORBITAL.SolarSystem
         public float SpinSpeedMultiplier => spinSpeedMultiplier;
         public int EntryCount => entries != null ? entries.Length : 0;
         public int SatelliteRigCount => satelliteRigs != null ? satelliteRigs.Length : 0;
+        public int CustomPlanetCount => _customPlanets.Count;
+        public bool HasCachedInitialDefaults =>
+            _hasCachedInitialDefaults && _initialDefaults != null && _initialDefaults.Length == EntryCount;
+
+        public PlanetInitialDefaults GetInitialDefaults(int index)
+        {
+            EnsureAngleCache();
+            if (_initialDefaults != null && index >= 0 && index < _initialDefaults.Length)
+            {
+                return _initialDefaults[index];
+            }
+
+            return new PlanetInitialDefaults(0f, 0f, Vector3.one);
+        }
 
         public event Action<int> OnPlanetOrbitParametersChanged;
 
         private void Awake()
         {
+            CaptureInitialDefaultsIfNeeded(forceRecapture: false);
             EnsureAngleCache();
             ApplyOrbitTransforms();
         }
@@ -89,6 +166,7 @@ namespace ORBITAL.SolarSystem
 
         private void OnDestroy()
         {
+            ClearCustomPlanets();
             OnPlanetOrbitParametersChanged = null;
         }
 
@@ -97,7 +175,9 @@ namespace ORBITAL.SolarSystem
             entries = orbitEntries ?? Array.Empty<PlanetOrbitEntry>();
             sunVisualTransform = sunTransform;
             sunSpinDegPerSec = sunSpinSpeed;
+            _hasCachedInitialDefaults = false;
             _anglesInitialized = false;
+            CaptureInitialDefaultsIfNeeded(forceRecapture: true);
             EnsureAngleCache();
             ApplyOrbitTransforms();
         }
@@ -134,12 +214,25 @@ namespace ORBITAL.SolarSystem
         }
 
         /// <summary>
-        /// Resets all planets cleanly back to their initial configured orbital phase angles.
+        /// Resets all planets cleanly back to their initial configured orbital phase angles
+        /// without overwriting cached creator initial scales or multipliers.
         /// </summary>
         public void ResetToInitialAngles()
         {
-            _anglesInitialized = false;
             EnsureAngleCache();
+            int count = entries != null ? entries.Length : 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (_hasCachedInitialDefaults && i < _initialDefaults.Length)
+                {
+                    _orbitAnglesDeg[i] = _initialDefaults[i].InitialOrbitAngleDegrees;
+                }
+                else
+                {
+                    OrbitalPlanetDefinition def = entries[i].definition;
+                    _orbitAnglesDeg[i] = def != null ? Mathf.Repeat(def.InitialOrbitAngleDegrees, 360f) : 0f;
+                }
+            }
             ApplyOrbitTransforms();
 
             if (satelliteRigs != null)
@@ -152,20 +245,32 @@ namespace ORBITAL.SolarSystem
         }
 
         /// <summary>
-        /// Restores all runtime-only Creator overrides back to NASA presentation defaults (<c>1.0x</c>, <c>0°</c>).
+        /// Restores all runtime-only Creator overrides back to the initial defaults cached in Awake().
         /// </summary>
         public void ResetAllCreatorOverrides()
         {
+            CaptureInitialDefaultsIfNeeded(forceRecapture: false);
             EnsureAngleCache();
+            ClearCustomPlanets();
             int count = entries.Length;
             for (int i = 0; i < count; i++)
             {
-                _desiredRadiusMultipliers[i] = 1f;
-                _inclinationOffsetsDeg[i] = 0f;
+                PlanetInitialDefaults defaults = HasCachedInitialDefaults
+                    ? _initialDefaults[i]
+                    : new PlanetInitialDefaults(0f, 0f, _baseVisualScales[i]);
+
+                _desiredRadiusMultipliers[i] = defaults.DefaultRadiusMultiplier;
+                _inclinationOffsetsDeg[i] = defaults.DefaultInclinationDeg;
                 _cosInclinations[i] = 1f;
                 _sinInclinations[i] = 0f;
-                _planetOrbitSpeedMultipliers[i] = 1f;
-                _planetSpinSpeedMultipliers[i] = 1f;
+                _planetOrbitSpeedMultipliers[i] = defaults.DefaultOrbitSpeedMultiplier;
+                _planetSpinSpeedMultipliers[i] = defaults.DefaultSpinSpeedMultiplier;
+                _planetScaleMultipliers[i] = defaults.DefaultVisualScaleMultiplier;
+                _baseVisualScales[i] = defaults.BaseVisualScale;
+                if (entries[i].spinNode != null)
+                {
+                    entries[i].spinNode.localScale = defaults.BaseVisualScale;
+                }
             }
 
             RecomputeSafeEffectiveRadii(anchorIndex: 0);
@@ -179,18 +284,29 @@ namespace ORBITAL.SolarSystem
 
         public void ResetPlanetCreatorOverrides(int index)
         {
+            CaptureInitialDefaultsIfNeeded(forceRecapture: false);
             EnsureAngleCache();
             if (index < 0 || index >= entries.Length)
             {
                 return;
             }
 
-            _desiredRadiusMultipliers[index] = 1f;
-            _inclinationOffsetsDeg[index] = 0f;
+            PlanetInitialDefaults defaults = HasCachedInitialDefaults
+                ? _initialDefaults[index]
+                : new PlanetInitialDefaults(0f, 0f, _baseVisualScales[index]);
+
+            _desiredRadiusMultipliers[index] = defaults.DefaultRadiusMultiplier;
+            _inclinationOffsetsDeg[index] = defaults.DefaultInclinationDeg;
             _cosInclinations[index] = 1f;
             _sinInclinations[index] = 0f;
-            _planetOrbitSpeedMultipliers[index] = 1f;
-            _planetSpinSpeedMultipliers[index] = 1f;
+            _planetOrbitSpeedMultipliers[index] = defaults.DefaultOrbitSpeedMultiplier;
+            _planetSpinSpeedMultipliers[index] = defaults.DefaultSpinSpeedMultiplier;
+            _planetScaleMultipliers[index] = defaults.DefaultVisualScaleMultiplier;
+            _baseVisualScales[index] = defaults.BaseVisualScale;
+            if (entries[index].spinNode != null)
+            {
+                entries[index].spinNode.localScale = defaults.BaseVisualScale;
+            }
 
             RecomputeSafeEffectiveRadii(anchorIndex: index);
             ApplyOrbitTransforms();
@@ -252,6 +368,145 @@ namespace ORBITAL.SolarSystem
 
             _planetSpinSpeedMultipliers[index] = Mathf.Clamp(multiplier, MinSpeedMultiplier, MaxSpeedMultiplier);
             OnPlanetOrbitParametersChanged?.Invoke(index);
+        }
+
+        public void SetPlanetVisualScaleMultiplier(int index, float multiplier)
+        {
+            EnsureAngleCache();
+            if (index < 0 || index >= entries.Length || float.IsNaN(multiplier) || float.IsInfinity(multiplier))
+            {
+                return;
+            }
+
+            float clamped = Mathf.Clamp(multiplier, MinVisualScaleMultiplier, MaxVisualScaleMultiplier);
+            _planetScaleMultipliers[index] = clamped;
+            if (entries[index].spinNode != null)
+            {
+                entries[index].spinNode.localScale = _baseVisualScales[index] * clamped;
+            }
+            OnPlanetOrbitParametersChanged?.Invoke(index);
+        }
+
+        public float GetPlanetVisualScaleMultiplier(int index)
+        {
+            EnsureAngleCache();
+            return index >= 0 && index < entries.Length ? _planetScaleMultipliers[index] : 1f;
+        }
+
+        public bool SpawnCustomPlanet()
+        {
+            if (_customPlanets.Count >= MaxCustomPlanets)
+            {
+                return false;
+            }
+
+            int idx = _customPlanets.Count;
+            float radius = 9.95f + idx * 0.70f;
+            float diameter = 0.28f + (idx % 2) * 0.08f;
+            float startAngle = 28f + idx * 82f;
+            float angSpeed = 9.5f - idx * 1.4f;
+            float spinSpeed = 18f + idx * 4f;
+            Color color = CustomPlanetColors[idx % CustomPlanetColors.Length];
+
+            var rootGo = new GameObject($"HanhTinhTuyChinh_{idx + 1}");
+            rootGo.transform.SetParent(transform, false);
+
+            GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            sphere.name = "KhoiHanhTinh";
+            sphere.transform.SetParent(rootGo.transform, false);
+            sphere.transform.localScale = Vector3.one * diameter;
+            Collider col = sphere.GetComponent<Collider>();
+            if (col != null)
+            {
+                if (Application.isPlaying) Destroy(col);
+                else DestroyImmediate(col);
+            }
+
+            Material planetMat = null;
+            Shader litShader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            if (litShader != null)
+            {
+                planetMat = new Material(litShader)
+                {
+                    name = $"CustomPlanetMat_{idx + 1}",
+                    color = color
+                };
+                var mr = sphere.GetComponent<MeshRenderer>();
+                if (mr != null) mr.sharedMaterial = planetMat;
+            }
+
+            var lineGo = new GameObject($"QuyDaoTuyChinh_{idx + 1}");
+            lineGo.transform.SetParent(transform, false);
+            var lr = lineGo.AddComponent<LineRenderer>();
+            lr.useWorldSpace = false;
+            lr.loop = true;
+            lr.positionCount = OrbitLineSegments;
+            lr.startWidth = 0.018f;
+            lr.endWidth = 0.018f;
+            lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            lr.receiveShadows = false;
+
+            Material lineMat = null;
+            Shader unlitShader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Color") ?? litShader;
+            if (unlitShader != null)
+            {
+                lineMat = new Material(unlitShader)
+                {
+                    name = $"CustomOrbitMat_{idx + 1}",
+                    color = new Color(0.22f, 0.74f, 0.97f, 0.75f)
+                };
+                lr.sharedMaterial = lineMat;
+            }
+
+            if (_cachedLinePositions == null || _cachedLinePositions.Length != OrbitLineSegments)
+            {
+                _cachedLinePositions = new Vector3[OrbitLineSegments];
+            }
+            for (int s = 0; s < OrbitLineSegments; s++)
+            {
+                _cachedLinePositions[s] = new Vector3(UnitOrbitSin[s] * radius, 0f, UnitOrbitCos[s] * radius);
+            }
+            lr.SetPositions(_cachedLinePositions);
+
+            float startRad = startAngle * Mathf.Deg2Rad;
+            rootGo.transform.localPosition = new Vector3(Mathf.Sin(startRad) * radius, 0f, Mathf.Cos(startRad) * radius);
+
+            _customPlanets.Add(new CustomPlanetEntry
+            {
+                Root = rootGo,
+                Visual = sphere.transform,
+                OrbitLine = lr,
+                PlanetMat = planetMat,
+                LineMat = lineMat,
+                OrbitRadius = radius,
+                OrbitAngleDeg = startAngle,
+                AngularSpeedDegPerSec = angSpeed,
+                SpinSpeedDegPerSec = spinSpeed
+            });
+
+            return true;
+        }
+
+        public void ClearCustomPlanets()
+        {
+            for (int i = 0; i < _customPlanets.Count; i++)
+            {
+                CustomPlanetEntry entry = _customPlanets[i];
+                if (entry == null) continue;
+                if (entry.Root != null)
+                {
+                    if (Application.isPlaying) Destroy(entry.Root);
+                    else DestroyImmediate(entry.Root);
+                }
+                if (entry.OrbitLine != null && entry.OrbitLine.gameObject != null)
+                {
+                    if (Application.isPlaying) Destroy(entry.OrbitLine.gameObject);
+                    else DestroyImmediate(entry.OrbitLine.gameObject);
+                }
+                if (entry.PlanetMat != null) DestroyImmediate(entry.PlanetMat);
+                if (entry.LineMat != null) DestroyImmediate(entry.LineMat);
+            }
+            _customPlanets.Clear();
         }
 
         public float GetPlanetDesiredRadiusMultiplier(int index)
@@ -396,6 +651,19 @@ namespace ORBITAL.SolarSystem
                     }
                 }
             }
+
+            for (int i = 0; i < _customPlanets.Count; i++)
+            {
+                CustomPlanetEntry cp = _customPlanets[i];
+                if (cp == null || cp.Root == null) continue;
+                cp.OrbitAngleDeg = Mathf.Repeat(cp.OrbitAngleDeg + cp.AngularSpeedDegPerSec * orbitSpeedMultiplier * deltaTime, 360f);
+                float rad = cp.OrbitAngleDeg * Mathf.Deg2Rad;
+                cp.Root.transform.localPosition = new Vector3(Mathf.Sin(rad) * cp.OrbitRadius, 0f, Mathf.Cos(rad) * cp.OrbitRadius);
+                if (cp.Visual != null)
+                {
+                    cp.Visual.Rotate(0f, cp.SpinSpeedDegPerSec * spinSpeedMultiplier * deltaTime, 0f, Space.Self);
+                }
+            }
         }
 
         public float GetCurrentOrbitAngle(int index)
@@ -420,8 +688,30 @@ namespace ORBITAL.SolarSystem
             return entries[index].orbitNode.localPosition;
         }
 
+        private void CaptureInitialDefaultsIfNeeded(bool forceRecapture)
+        {
+            int count = entries != null ? entries.Length : 0;
+            if (!forceRecapture && _hasCachedInitialDefaults && _initialDefaults != null && _initialDefaults.Length == count)
+            {
+                return;
+            }
+
+            _initialDefaults = count > 0 ? new PlanetInitialDefaults[count] : Array.Empty<PlanetInitialDefaults>();
+            for (int i = 0; i < count; i++)
+            {
+                OrbitalPlanetDefinition def = entries[i].definition;
+                float baseRadius = def != null ? def.CompressedOrbitRadiusMeters : 0f;
+                float initialAngle = def != null ? Mathf.Repeat(def.InitialOrbitAngleDegrees, 360f) : 0f;
+                Vector3 baseScale = entries[i].spinNode != null ? entries[i].spinNode.localScale : Vector3.one;
+                _initialDefaults[i] = new PlanetInitialDefaults(baseRadius, initialAngle, baseScale);
+            }
+
+            _hasCachedInitialDefaults = count > 0;
+        }
+
         private void EnsureAngleCache()
         {
+            CaptureInitialDefaultsIfNeeded(forceRecapture: false);
             int count = entries != null ? entries.Length : 0;
             if (_anglesInitialized && _orbitAnglesDeg != null && _orbitAnglesDeg.Length == count)
             {
@@ -436,6 +726,8 @@ namespace ORBITAL.SolarSystem
             _sinInclinations = count > 0 ? new float[count] : Array.Empty<float>();
             _planetOrbitSpeedMultipliers = count > 0 ? new float[count] : Array.Empty<float>();
             _planetSpinSpeedMultipliers = count > 0 ? new float[count] : Array.Empty<float>();
+            _planetScaleMultipliers = count > 0 ? new float[count] : Array.Empty<float>();
+            _baseVisualScales = count > 0 ? new Vector3[count] : Array.Empty<Vector3>();
 
             if (_cachedLinePositions == null || _cachedLinePositions.Length != OrbitLineSegments)
             {
@@ -444,15 +736,17 @@ namespace ORBITAL.SolarSystem
 
             for (int i = 0; i < count; i++)
             {
-                OrbitalPlanetDefinition def = entries[i].definition;
-                _orbitAnglesDeg[i] = def != null ? Mathf.Repeat(def.InitialOrbitAngleDegrees, 360f) : 0f;
-                _desiredRadiusMultipliers[i] = 1f;
-                _effectiveRadiiMeters[i] = def != null ? def.CompressedOrbitRadiusMeters : 0f;
-                _inclinationOffsetsDeg[i] = 0f;
+                PlanetInitialDefaults d = _initialDefaults[i];
+                _orbitAnglesDeg[i] = d.InitialOrbitAngleDegrees;
+                _desiredRadiusMultipliers[i] = d.DefaultRadiusMultiplier;
+                _effectiveRadiiMeters[i] = d.BaseOrbitRadiusMeters;
+                _inclinationOffsetsDeg[i] = d.DefaultInclinationDeg;
                 _cosInclinations[i] = 1f;
                 _sinInclinations[i] = 0f;
-                _planetOrbitSpeedMultipliers[i] = 1f;
-                _planetSpinSpeedMultipliers[i] = 1f;
+                _planetOrbitSpeedMultipliers[i] = d.DefaultOrbitSpeedMultiplier;
+                _planetSpinSpeedMultipliers[i] = d.DefaultSpinSpeedMultiplier;
+                _planetScaleMultipliers[i] = d.DefaultVisualScaleMultiplier;
+                _baseVisualScales[i] = d.BaseVisualScale;
             }
 
             _anglesInitialized = true;

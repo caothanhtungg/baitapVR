@@ -66,8 +66,8 @@ MonoBehaviour:
     - "Ph\u1EA7n l\u1EDBn kh\u1ED1i l\u01B0\u1EE3ng b\xEAn trong g\u1ED3m ch\u1EA5t
       l\u1ECFng \u0111\u1EB7c n\xF3ng gi\xE0u n\u01B0\u1EDBc, amoniac v\xE0 metan
       tr\xEAn l\xF5i \u0111\xE1."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.516
+    optionalNarrationClip: {fileID: 8300000, guid: 3091cbfa21408b6468436656afc3815e, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.44, z: 3.35}
     planetLocalEulerAngles: {x: 0, y: 170, z: 0}
     dioramaScaleMultiplier: 1
@@ -94,8 +94,8 @@ MonoBehaviour:
     - "C\xE1c nh\xE0 khoa h\u1ECDc gi\u1EA3 thuy\u1EBFt g\xF3c nghi\xEAng c\u1EF1c
       \u0111oan n\xE0y b\u1EAFt ngu\u1ED3n t\u1EEB v\u1EE5 va ch\u1EA1m kh\u1ED5ng
       l\u1ED3 th\u1EDDi k\u1EF3 s\u01A1 khai."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 7.473375
+    optionalNarrationClip: {fileID: 8300000, guid: b4e9461a000ebfa4c91013adfced3a49, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.4, z: 2.75}
     planetLocalEulerAngles: {x: 10, y: 260, z: 0}
     dioramaScaleMultiplier: 1.08
@@ -121,8 +121,8 @@ MonoBehaviour:
       \u0111\u1EE9t g\xE3y."
     - "Verona Rupes tr\xEAn Miranda l\xE0 v\xE1ch \u0111\xE1 cao nh\u1EA5t \u0111\u01B0\u1EE3c
       bi\u1EBFt \u0111\u1EBFn trong to\xE0n H\u1EC7 M\u1EB7t Tr\u1EDDi."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.275375
+    optionalNarrationClip: {fileID: 8300000, guid: da65e42497be7604da7663f9cff6de0f, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.44, z: 3.32}
     planetLocalEulerAngles: {x: 0, y: 95, z: 0}
     dioramaScaleMultiplier: 0.98

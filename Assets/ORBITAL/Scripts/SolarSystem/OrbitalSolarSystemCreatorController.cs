@@ -27,7 +27,7 @@ namespace ORBITAL.SolarSystem
         [SerializeField] private Transform observerRigTransform;
         [SerializeField] private bool snapPanelInFrontOfObserverOnEnter = true;
 
-        private static readonly Vector3 CreatorPanelEyeRelativeOffset = new Vector3(0f, -0.73f, 2.86f);
+        private static readonly Vector3 CreatorPanelEyeRelativeOffset = new Vector3(0f, -0.56f, 1.92f);
 
         public void SetObserverRigTransform(Transform rig) => observerRigTransform = rig;
 
@@ -37,7 +37,10 @@ namespace ORBITAL.SolarSystem
         private OrbitalSolarSystemCreatorPanel _subscribedCreatorPanel;
         private OrbitalMenuContextBridge _registeredBackBridge;
 
+        private OrbitalSolarSystemOrbitController.PlanetInitialDefaults[] _cachedInitialDefaults =
+            Array.Empty<OrbitalSolarSystemOrbitController.PlanetInitialDefaults>();
         private bool _isCreatorActive;
+        private bool _isResettingWorkshop;
         private int _selectedPlanetIndex;
 
         public OrbitalSolarSystemOrbitController OrbitController => orbitController;
@@ -46,6 +49,8 @@ namespace ORBITAL.SolarSystem
 
         public bool IsCreatorActive => _isCreatorActive;
         public int SelectedPlanetIndex => _selectedPlanetIndex;
+        public bool HasCachedInitialDefaults =>
+            _cachedInitialDefaults != null && _cachedInitialDefaults.Length > 0;
         public OrbitalPlanetDefinition SelectedPlanetDefinition =>
             orbitController != null ? orbitController.GetPlanetDefinition(_selectedPlanetIndex) : null;
 
@@ -60,6 +65,7 @@ namespace ORBITAL.SolarSystem
         private void Awake()
         {
             ResolveDependencies();
+            CacheInitialPlanetDefaults();
             if (creatorPanel != null)
             {
                 creatorPanel.HidePanel();
@@ -115,6 +121,7 @@ namespace ORBITAL.SolarSystem
             menuContextBridge = backBridge;
             _injectedInputService = inputService;
             inputRouter = inputService as OrbitalInputRouter;
+            CacheInitialPlanetDefaults(forceRecapture: true);
 
             if (isActiveAndEnabled)
             {
@@ -164,7 +171,8 @@ namespace ORBITAL.SolarSystem
                         creatorPanel.transform,
                         observerRigTransform,
                         CreatorPanelEyeRelativeOffset,
-                        pitchTowardEye: true);
+                        pitchTowardEye: false);
+                    creatorPanel.transform.rotation *= Quaternion.Euler(25f, 0f, 0f);
                 }
 
                 creatorPanel.ShowPanel();
@@ -242,7 +250,7 @@ namespace ORBITAL.SolarSystem
 
         public void SetOrbitRadiusMultiplier(float multiplier)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -254,7 +262,7 @@ namespace ORBITAL.SolarSystem
 
         public void AdjustInclinationSteps(int deltaSteps)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -266,7 +274,7 @@ namespace ORBITAL.SolarSystem
 
         public void SetInclinationOffsetDegrees(float degrees)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -278,7 +286,7 @@ namespace ORBITAL.SolarSystem
 
         public void AdjustOrbitSpeedSteps(int deltaSteps)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -290,7 +298,7 @@ namespace ORBITAL.SolarSystem
 
         public void SetOrbitSpeedMultiplier(float multiplier)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -302,7 +310,7 @@ namespace ORBITAL.SolarSystem
 
         public void AdjustSpinSpeedSteps(int deltaSteps)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -314,7 +322,7 @@ namespace ORBITAL.SolarSystem
 
         public void SetSpinSpeedMultiplier(float multiplier)
         {
-            if (orbitController == null || !_isCreatorActive)
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
             {
                 return;
             }
@@ -322,6 +330,97 @@ namespace ORBITAL.SolarSystem
             orbitController.SetPlanetSpinSpeedMultiplier(_selectedPlanetIndex, multiplier);
             AdjustmentCount++;
             RefreshPanelValues();
+        }
+
+        public void SetCombinedSpeedMultiplier(float multiplier)
+        {
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
+            {
+                return;
+            }
+
+            orbitController.SetPlanetOrbitSpeedMultiplier(_selectedPlanetIndex, multiplier);
+            orbitController.SetPlanetSpinSpeedMultiplier(_selectedPlanetIndex, multiplier);
+            AdjustmentCount++;
+            RefreshPanelValues();
+        }
+
+        public void SetVisualScaleMultiplier(float multiplier)
+        {
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
+            {
+                return;
+            }
+
+            orbitController.SetPlanetVisualScaleMultiplier(_selectedPlanetIndex, multiplier);
+            AdjustmentCount++;
+            RefreshPanelValues();
+        }
+
+        public bool SpawnCustomPlanet()
+        {
+            if (orbitController == null || !_isCreatorActive || _isResettingWorkshop)
+            {
+                return false;
+            }
+
+            bool spawned = orbitController.SpawnCustomPlanet();
+            if (spawned)
+            {
+                AdjustmentCount++;
+                RefreshPanelValues();
+            }
+            return spawned;
+        }
+
+        public void ResetWorkshopToDefaults()
+        {
+            if (orbitController == null || _isResettingWorkshop)
+            {
+                return;
+            }
+
+            CacheInitialPlanetDefaults();
+            _isResettingWorkshop = true;
+            try
+            {
+                orbitController.ResetAllCreatorOverrides();
+                orbitController.ResetToInitialAngles();
+                if (_isCreatorActive)
+                {
+                    ClearSelectedPlanetVisual();
+                    ApplySelectedPlanetVisual();
+                }
+                RefreshPanelValues();
+            }
+            finally
+            {
+                _isResettingWorkshop = false;
+            }
+        }
+
+        private void CacheInitialPlanetDefaults(bool forceRecapture = false)
+        {
+            if (orbitController == null || orbitController.EntryCount == 0)
+            {
+                if (forceRecapture)
+                {
+                    _cachedInitialDefaults = Array.Empty<OrbitalSolarSystemOrbitController.PlanetInitialDefaults>();
+                }
+                return;
+            }
+
+            int count = orbitController.EntryCount;
+            if (!forceRecapture && _cachedInitialDefaults != null && _cachedInitialDefaults.Length == count)
+            {
+                return;
+            }
+
+            _cachedInitialDefaults = new OrbitalSolarSystemOrbitController.PlanetInitialDefaults[count];
+            for (int i = 0; i < count; i++)
+            {
+                _cachedInitialDefaults[i] = orbitController.GetInitialDefaults(i);
+            }
         }
 
         public void RefreshPanelValues()
@@ -332,14 +431,26 @@ namespace ORBITAL.SolarSystem
             }
 
             OrbitalPlanetDefinition def = orbitController.GetPlanetDefinition(_selectedPlanetIndex);
+            float radiusMult = orbitController.GetPlanetDesiredRadiusMultiplier(_selectedPlanetIndex);
+            float orbitSpeedMult = orbitController.GetPlanetOrbitSpeedMultiplier(_selectedPlanetIndex);
+            float spinSpeedMult = orbitController.GetPlanetSpinSpeedMultiplier(_selectedPlanetIndex);
+            float scaleMult = orbitController.GetPlanetVisualScaleMultiplier(_selectedPlanetIndex);
+
             creatorPanel.UpdateDisplay(
                 _selectedPlanetIndex,
                 def,
-                orbitController.GetPlanetDesiredRadiusMultiplier(_selectedPlanetIndex),
+                radiusMult,
                 orbitController.GetPlanetEffectiveRadiusMeters(_selectedPlanetIndex),
                 orbitController.GetPlanetInclinationDegrees(_selectedPlanetIndex),
-                orbitController.GetPlanetOrbitSpeedMultiplier(_selectedPlanetIndex),
-                orbitController.GetPlanetSpinSpeedMultiplier(_selectedPlanetIndex));
+                orbitSpeedMult,
+                spinSpeedMult);
+
+            creatorPanel.UpdateWorkshopVisuals(
+                radiusMult,
+                orbitSpeedMult,
+                scaleMult,
+                orbitController.CustomPlanetCount,
+                OrbitalSolarSystemOrbitController.MaxCustomPlanets);
         }
 
         private void ExitCreatorModeImmediate()
@@ -473,6 +584,11 @@ namespace ORBITAL.SolarSystem
                 creatorPanel.OnInclinationStepRequested += AdjustInclinationSteps;
                 creatorPanel.OnOrbitSpeedStepRequested += AdjustOrbitSpeedSteps;
                 creatorPanel.OnSpinSpeedStepRequested += AdjustSpinSpeedSteps;
+                creatorPanel.OnRadiusAbsoluteRequested += SetOrbitRadiusMultiplier;
+                creatorPanel.OnSpeedAbsoluteRequested += SetCombinedSpeedMultiplier;
+                creatorPanel.OnScaleAbsoluteRequested += SetVisualScaleMultiplier;
+                creatorPanel.OnSpawnCustomPlanetRequested += HandleSpawnCustomPlanetRequested;
+                creatorPanel.OnResetAllRequested += ResetWorkshopToDefaults;
                 creatorPanel.OnReturnToHubRequested += ExitCreatorMode;
                 _subscribedCreatorPanel = creatorPanel;
             }
@@ -532,6 +648,11 @@ namespace ORBITAL.SolarSystem
                 _subscribedCreatorPanel.OnInclinationStepRequested -= AdjustInclinationSteps;
                 _subscribedCreatorPanel.OnOrbitSpeedStepRequested -= AdjustOrbitSpeedSteps;
                 _subscribedCreatorPanel.OnSpinSpeedStepRequested -= AdjustSpinSpeedSteps;
+                _subscribedCreatorPanel.OnRadiusAbsoluteRequested -= SetOrbitRadiusMultiplier;
+                _subscribedCreatorPanel.OnSpeedAbsoluteRequested -= SetCombinedSpeedMultiplier;
+                _subscribedCreatorPanel.OnScaleAbsoluteRequested -= SetVisualScaleMultiplier;
+                _subscribedCreatorPanel.OnSpawnCustomPlanetRequested -= HandleSpawnCustomPlanetRequested;
+                _subscribedCreatorPanel.OnResetAllRequested -= ResetWorkshopToDefaults;
                 _subscribedCreatorPanel.OnReturnToHubRequested -= ExitCreatorMode;
                 _subscribedCreatorPanel = null;
             }
@@ -574,6 +695,11 @@ namespace ORBITAL.SolarSystem
             }
 
             EnterCreatorMode(preferredIndex);
+        }
+
+        private void HandleSpawnCustomPlanetRequested()
+        {
+            SpawnCustomPlanet();
         }
 
         private void HandleHubCreatorPlanetSelected(OrbitalPlanetDefinition definition)

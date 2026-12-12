@@ -45,8 +45,8 @@ MonoBehaviour:
     - "B\u1EC1 m\u1EB7t \u0111\xE1 x\xE1m c\u1EE7a Sao Th\u1EE7y chi ch\xEDt h\u1ED1
       va ch\u1EA1m thi\xEAn th\u1EA1ch t\u01B0\u01A1ng t\u1EF1 M\u1EB7t Tr\u0103ng
       c\u1EE7a ch\xFAng ta."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.52625
+    optionalNarrationClip: {fileID: 8300000, guid: b611d4fcfec239449b9341b174b09fea, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.44, z: 3.3}
     planetLocalEulerAngles: {x: 0, y: 165, z: 0}
     dioramaScaleMultiplier: 1
@@ -74,8 +74,8 @@ MonoBehaviour:
     - "B\xEAn d\u01B0\u1EDBi l\u1EDBp v\u1ECF \u0111\xE1, l\xF5i s\u1EAFt kh\u1ED5ng
       l\u1ED3 chi\u1EBFm ph\u1EA7n l\u1EDBn b\xE1n k\xEDnh h\xE0nh tinh v\xE0 t\u1EA1o
       t\u1EEB tr\u01B0\u1EDDng y\u1EBFu."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.66425
+    optionalNarrationClip: {fileID: 8300000, guid: ada6c178cf824dc4abaef6c0f85878f3, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.4, z: 2.75}
     planetLocalEulerAngles: {x: 8, y: 255, z: 4}
     dioramaScaleMultiplier: 1.08
@@ -103,8 +103,8 @@ MonoBehaviour:
     - "C\xE1c t\xE0u th\u0103m d\xF2 Mariner 10 v\xE0 MESSENGER \u0111\xE3 l\u1EADp
       b\u1EA3n \u0111\u1ED3 to\xE0n di\u1EC7n b\u1EC1 m\u1EB7t \u0111\u1EA7y s\u1EB9o
       va ch\u1EA1m n\xE0y."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.957875
+    optionalNarrationClip: {fileID: 8300000, guid: de3ae46e7dc0e904694df0fe8a818927, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.42, z: 3.05}
     planetLocalEulerAngles: {x: -12, y: 45, z: 0}
     dioramaScaleMultiplier: 1.04

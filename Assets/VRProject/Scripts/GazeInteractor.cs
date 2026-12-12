@@ -36,7 +36,10 @@ namespace VRProject
         private IGazeInteractable _current3DTarget;
         private Button _currentUIButton;
         private float _dwellTimer;
-        private bool _hasTriggered;
+        private bool hasTriggeredThisHover;
+
+        public bool HasTriggeredThisHover => hasTriggeredThisHover;
+        public float CurrentDwellTimer => _dwellTimer;
 
         private void Awake()
         {
@@ -71,21 +74,14 @@ namespace VRProject
 
                 if (HasValidTarget())
                 {
-                    if (useDwellTime && !_hasTriggered)
-                    {
-                        _dwellTimer += Time.deltaTime;
-                        if (progressRing != null)
-                            progressRing.fillAmount = Mathf.Clamp01(_dwellTimer / dwellTime);
-
-                        if (_dwellTimer >= dwellTime)
-                        {
-                            TriggerCurrentTarget();
-                            _hasTriggered = true;
-                        }
-                    }
+                    StepHoveredDwell(Time.deltaTime);
 
                     if (_interactAction != null && _interactAction.WasPressedThisFrame())
                     {
+                        hasTriggeredThisHover = true;
+                        _dwellTimer = 0f;
+                        if (progressRing != null)
+                            progressRing.fillAmount = 0f;
                         TriggerCurrentTarget();
                     }
                 }
@@ -97,11 +93,39 @@ namespace VRProject
             }
         }
 
+        public void StepHoveredDwell(float deltaTime)
+        {
+            if (!HasValidTarget() || !useDwellTime || hasTriggeredThisHover)
+            {
+                return;
+            }
+
+            if (deltaTime > 0f)
+            {
+                _dwellTimer += deltaTime;
+            }
+
+            if (progressRing != null)
+            {
+                progressRing.fillAmount = Mathf.Clamp01(_dwellTimer / dwellTime);
+            }
+
+            if (_dwellTimer >= dwellTime)
+            {
+                hasTriggeredThisHover = true;
+                if (progressRing != null)
+                {
+                    progressRing.fillAmount = 0f;
+                }
+                TriggerCurrentTarget();
+            }
+        }
+
         public void SetDwellEnabled(bool enabledDwell)
         {
             useDwellTime = enabledDwell;
             _dwellTimer = 0f;
-            _hasTriggered = false;
+            hasTriggeredThisHover = false;
             if (progressRing != null)
                 progressRing.fillAmount = 0f;
         }
@@ -141,7 +165,7 @@ namespace VRProject
             _current3DTarget = null;
             _currentUIButton = null;
             _dwellTimer = 0f;
-            _hasTriggered = false;
+            hasTriggeredThisHover = false;
 
             if (progressRing != null)
                 progressRing.fillAmount = 0f;

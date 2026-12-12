@@ -43,9 +43,38 @@ namespace ORBITAL.Journey
         [Header("Earth Surface Mode Control (Daymap / Nightmap)")]
         [SerializeField] private OrbitalGazeActionButton earthSurfaceModeButton;
 
+        [Header("VR Planet Exhibit Placard (Optional Curved Layout)")]
+        [SerializeField] private TMP_Text exhibitSubtitleText;
+        [SerializeField] private TMP_Text audioIndicatorText;
+        [SerializeField] private TMP_Text diameterValueText;
+        [SerializeField] private TMP_Text diameterSubText;
+        [SerializeField] private TMP_Text distanceValueText;
+        [SerializeField] private TMP_Text orbitalPeriodValueText;
+        [SerializeField] private TMP_Text moonsValueText;
+        [SerializeField] private TMP_Text[] factCardTexts = Array.Empty<TMP_Text>();
+        [SerializeField] private OrbitalGazeActionButton openCreatorDockButton;
+        [SerializeField] private OrbitalGazeActionButton openVrSettingsDockButton;
+        [SerializeField] private GameObject placardBodyRoot;
+        [SerializeField] private OrbitalGazeActionButton togglePlacardVisibilityButton;
+        [SerializeField] private GameObject subtitlePillRoot;
+        [SerializeField] private ORBITAL.UI.VRExhibitPanelToggle exhibitPanelToggle;
+        [SerializeField] private ORBITAL.UI.VRAudioTourController audioTourController;
+        [SerializeField] private ORBITAL.UI.VRAutoSubtitleManager autoSubtitleManager;
+
         private bool _isSubscribed;
         private bool _isEarthSurfaceNightMap;
+        private bool _isPlacardCollapsed;
+        private bool _isNarrating;
         private OrbitalGazeActionButton[] _allButtons;
+
+        public event Action OnOpenCreatorRequested;
+        public event Action OnOpenVrSettingsRequested;
+
+        public bool IsPlacardCollapsed => exhibitPanelToggle != null ? exhibitPanelToggle.IsCollapsed : _isPlacardCollapsed;
+        public OrbitalGazeActionButton TogglePlacardVisibilityButton => togglePlacardVisibilityButton;
+        public ORBITAL.UI.VRExhibitPanelToggle ExhibitPanelToggle => exhibitPanelToggle;
+        public ORBITAL.UI.VRAudioTourController AudioTourController => audioTourController;
+        public ORBITAL.UI.VRAutoSubtitleManager AutoSubtitleManager => autoSubtitleManager;
 
         public GameObject HudRoot => hudRoot;
         public TMP_Text DestinationTitleText => destinationTitleText;
@@ -94,6 +123,14 @@ namespace ORBITAL.Journey
         private void OnDisable()
         {
             UnsubscribeButtons();
+            if (exhibitPanelToggle != null)
+            {
+                exhibitPanelToggle.SetCollapsedImmediate(false);
+            }
+            else if (_isPlacardCollapsed)
+            {
+                SetPlacardCollapsed(false);
+            }
         }
 
         private void OnDestroy()
@@ -107,6 +144,44 @@ namespace ORBITAL.Journey
             OnReturnToHubRequested = null;
             OnToggleAudioRequested = null;
             OnEarthSurfaceModeToggleRequested = null;
+            OnOpenCreatorRequested = null;
+            OnOpenVrSettingsRequested = null;
+        }
+
+        public void ConfigureExhibitPlacard(
+            TMP_Text subtitleBanner,
+            TMP_Text audioIndicator,
+            TMP_Text diameterVal,
+            TMP_Text diameterSub,
+            TMP_Text distanceVal,
+            TMP_Text orbitalPeriodVal,
+            TMP_Text moonsVal,
+            TMP_Text[] factCards,
+            OrbitalGazeActionButton creatorDockBtn,
+            OrbitalGazeActionButton vrSettingsDockBtn,
+            GameObject placardBody = null,
+            OrbitalGazeActionButton togglePlacardBtn = null,
+            GameObject subtitlePill = null)
+        {
+            UnsubscribeButtons();
+            exhibitSubtitleText = subtitleBanner;
+            audioIndicatorText = audioIndicator;
+            diameterValueText = diameterVal;
+            diameterSubText = diameterSub;
+            distanceValueText = distanceVal;
+            orbitalPeriodValueText = orbitalPeriodVal;
+            moonsValueText = moonsVal;
+            factCardTexts = factCards ?? Array.Empty<TMP_Text>();
+            openCreatorDockButton = creatorDockBtn;
+            openVrSettingsDockButton = vrSettingsDockBtn;
+            placardBodyRoot = placardBody;
+            togglePlacardVisibilityButton = togglePlacardBtn;
+            subtitlePillRoot = subtitlePill;
+            RebuildButtonCache();
+            if (isActiveAndEnabled)
+            {
+                SubscribeButtons();
+            }
         }
 
         public void ConfigureSurfaceModeControl(OrbitalGazeActionButton btnEarthSurfaceMode)
@@ -119,6 +194,34 @@ namespace ORBITAL.Journey
             {
                 SubscribeButtons();
             }
+        }
+
+        public void ConfigureExhibitPanelToggle(ORBITAL.UI.VRExhibitPanelToggle panelToggle)
+        {
+            UnsubscribeButtons();
+            exhibitPanelToggle = panelToggle;
+            RebuildButtonCache();
+            if (isActiveAndEnabled)
+            {
+                SubscribeButtons();
+            }
+        }
+
+        public void ConfigureAudioTourController(ORBITAL.UI.VRAudioTourController controller)
+        {
+            UnsubscribeButtons();
+            audioTourController = controller;
+            RebuildButtonCache();
+            if (isActiveAndEnabled)
+            {
+                SubscribeButtons();
+            }
+        }
+
+        public void ConfigureAutoSubtitleManager(ORBITAL.UI.VRAutoSubtitleManager manager)
+        {
+            autoSubtitleManager = manager;
+            SyncSubtitlePillVisibility();
         }
 
         public void UpdateEarthSurfaceMode(bool isNightMap)
@@ -201,7 +304,23 @@ namespace ORBITAL.Journey
                 headerAccentBar.color = destination.PlanetDefinition.AccentColor;
             }
 
-            SetTextSafe(destinationTitleText, destination.JourneyTitleVietnamese);
+            bool isExhibitPlacard = diameterValueText != null;
+            var planet = destination.PlanetDefinition;
+            if (isExhibitPlacard && planet != null)
+            {
+                SetTextSafe(
+                    destinationTitleText,
+                    $"ĐIỂM DỪNG {planet.OrderFromSun}: {planet.VietnameseName.ToUpperInvariant()}");
+                SetTextSafe(exhibitSubtitleText, planet.ShortIntroductionVietnamese);
+                PopulateExhibitColumns(destination, planet);
+                UpdatePrevNextPlanetLabels(planet.OrderFromSun);
+                UpdateMoonButtonLabel(destination, viewpointIndex);
+            }
+            else
+            {
+                SetTextSafe(destinationTitleText, destination.JourneyTitleVietnamese);
+            }
+
             int safeTotalDest = Mathf.Max(1, totalDestinations);
             int safeTotalVp = Mathf.Max(1, destination.ViewpointCount);
             SetTextSafe(
@@ -210,7 +329,10 @@ namespace ORBITAL.Journey
 
             SetTextSafe(viewpointHeadingText, $"{viewpoint.TopicBadgeVietnamese}: {viewpoint.TitleVietnamese}");
             SetTextSafe(narrationSummaryText, viewpoint.SummaryVietnamese);
-            SetTextSafe(subtitleText, $"Phụ đề: {viewpoint.GetSubtitleAt(0)}");
+            if (autoSubtitleManager == null)
+            {
+                SetTextSafe(subtitleText, $"Phụ đề: {viewpoint.GetSubtitleAt(0)}");
+            }
 
             UpdatePropBadge(destination, viewpoint);
             SetTextSafe(
@@ -226,23 +348,26 @@ namespace ORBITAL.Journey
                 earthSurfaceModeButton.gameObject.SetActive(isEarth);
             }
 
-            if (destinationTitleText != null)
+            if (!isExhibitPlacard)
             {
-                destinationTitleText.fontSize = isEarth ? 29f : 32f;
-                if (destinationTitleText.rectTransform != null)
+                if (destinationTitleText != null)
                 {
-                    destinationTitleText.rectTransform.anchoredPosition = new Vector2(isEarth ? -336f : -248f, 224f);
-                    destinationTitleText.rectTransform.sizeDelta = new Vector2(isEarth ? 430f : 604f, 46f);
+                    destinationTitleText.fontSize = isEarth ? 29f : 32f;
+                    if (destinationTitleText.rectTransform != null)
+                    {
+                        destinationTitleText.rectTransform.anchoredPosition = new Vector2(isEarth ? -336f : -248f, 224f);
+                        destinationTitleText.rectTransform.sizeDelta = new Vector2(isEarth ? 430f : 604f, 46f);
+                    }
                 }
-            }
 
-            if (viewpointCounterText != null)
-            {
-                viewpointCounterText.fontSize = isEarth ? 17.5f : 18.5f;
-                if (viewpointCounterText.rectTransform != null)
+                if (viewpointCounterText != null)
                 {
-                    viewpointCounterText.rectTransform.anchoredPosition = new Vector2(isEarth ? 236f : 212f, 224f);
-                    viewpointCounterText.rectTransform.sizeDelta = new Vector2(isEarth ? 272f : 316f, 44f);
+                    viewpointCounterText.fontSize = isEarth ? 17.5f : 18.5f;
+                    if (viewpointCounterText.rectTransform != null)
+                    {
+                        viewpointCounterText.rectTransform.anchoredPosition = new Vector2(isEarth ? 236f : 212f, 224f);
+                        viewpointCounterText.rectTransform.sizeDelta = new Vector2(isEarth ? 272f : 316f, 44f);
+                    }
                 }
             }
 
@@ -251,25 +376,70 @@ namespace ORBITAL.Journey
 
         public void SetSubtitleLine(string line)
         {
-            SetTextSafe(subtitleText, string.IsNullOrWhiteSpace(line) ? string.Empty : $"Phụ đề: {line}");
+            if (autoSubtitleManager == null)
+            {
+                SetTextSafe(subtitleText, string.IsNullOrWhiteSpace(line) ? string.Empty : $"Phụ đề: {line}");
+            }
+            SyncSubtitlePillVisibility();
         }
 
         public void UpdateAudioState(bool hasAudioClip, bool isAudioPlaying)
         {
-            if (audioToggleButton == null)
+            _isNarrating = isAudioPlaying;
+            if (audioTourController != null)
             {
+                SyncSubtitlePillVisibility();
                 return;
             }
 
-            audioToggleButton.SetInteractable(hasAudioClip);
-            audioToggleButton.SetSelected(hasAudioClip && isAudioPlaying);
-            if (!hasAudioClip)
+            if (audioIndicatorText != null)
             {
-                audioToggleButton.SetLabel("Phụ đề bật");
+                audioIndicatorText.text = (hasAudioClip && isAudioPlaying)
+                    ? "ĐANG PHÁT THUYẾT MINH • GIỌNG ĐỌC AI"
+                    : (isAudioPlaying ? "ĐANG HIỆN THUYẾT MINH • PHỤ ĐỀ" : "THUYẾT MINH ĐANG TẮT");
             }
-            else
+
+            if (audioToggleButton != null)
             {
-                audioToggleButton.SetLabel(isAudioPlaying ? "Tạm dừng lời" : "Nghe thuyết minh");
+                if (subtitlePillRoot != null)
+                {
+                    audioToggleButton.SetInteractable(true);
+                    audioToggleButton.SetSelected(isAudioPlaying);
+                    audioToggleButton.SetLabel("THUYẾT MINH");
+                }
+                else
+                {
+                    audioToggleButton.SetInteractable(hasAudioClip);
+                    audioToggleButton.SetSelected(hasAudioClip && isAudioPlaying);
+                    if (!hasAudioClip)
+                    {
+                        audioToggleButton.SetLabel("NGHE THUYẾT MINH");
+                    }
+                    else
+                    {
+                        audioToggleButton.SetLabel(isAudioPlaying ? "TẠM DỪNG THUYẾT MINH" : "NGHE THUYẾT MINH");
+                    }
+                }
+            }
+
+            SyncSubtitlePillVisibility();
+        }
+
+        private void SyncSubtitlePillVisibility()
+        {
+            if (subtitlePillRoot != null)
+            {
+                if (audioTourController != null || autoSubtitleManager != null)
+                {
+                    if (!subtitlePillRoot.activeSelf)
+                    {
+                        subtitlePillRoot.SetActive(true);
+                    }
+                    return;
+                }
+
+                bool hasSubtitle = subtitleText != null && !string.IsNullOrWhiteSpace(subtitleText.text);
+                subtitlePillRoot.SetActive(_isNarrating && hasSubtitle);
             }
         }
 
@@ -284,8 +454,30 @@ namespace ORBITAL.Journey
                     continue;
                 }
 
-                // Audio toggle stays interactable-managed by clip availability.
+                // Audio toggle stays interactable-managed by clip availability when VRAudioTourController is absent.
                 if (ReferenceEquals(btn, audioToggleButton))
+                {
+                    if (audioTourController != null)
+                    {
+                        bool lockedByCollapse = enabled &&
+                            exhibitPanelToggle != null &&
+                            exhibitPanelToggle.IsCollapsed &&
+                            exhibitPanelToggle.FullExhibitRect != null &&
+                            btn.transform.IsChildOf(exhibitPanelToggle.FullExhibitRect);
+                        if (!lockedByCollapse)
+                        {
+                            btn.SetInteractable(enabled);
+                        }
+                    }
+                    continue;
+                }
+
+                // Collapsed full exhibit buttons must stay non-interactable while in Sightseeing Mode.
+                if (enabled &&
+                    exhibitPanelToggle != null &&
+                    exhibitPanelToggle.IsCollapsed &&
+                    exhibitPanelToggle.FullExhibitRect != null &&
+                    btn.transform.IsChildOf(exhibitPanelToggle.FullExhibitRect))
                 {
                     continue;
                 }
@@ -356,8 +548,14 @@ namespace ORBITAL.Journey
             if (nextViewpointButton != null) nextViewpointButton.OnActivated += HandleNextViewpointClicked;
             if (nextPlanetButton != null) nextPlanetButton.OnActivated += HandleNextPlanetClicked;
             if (returnHubButton != null) returnHubButton.OnActivated += HandleReturnHubClicked;
-            if (audioToggleButton != null) audioToggleButton.OnActivated += HandleAudioToggleClicked;
+            if (audioToggleButton != null && audioTourController == null) audioToggleButton.OnActivated += HandleAudioToggleClicked;
             if (earthSurfaceModeButton != null) earthSurfaceModeButton.OnActivated += HandleEarthSurfaceModeClicked;
+            if (openCreatorDockButton != null) openCreatorDockButton.OnActivated += HandleOpenCreatorDockClicked;
+            if (openVrSettingsDockButton != null) openVrSettingsDockButton.OnActivated += HandleOpenVrSettingsDockClicked;
+            if (togglePlacardVisibilityButton != null && exhibitPanelToggle == null)
+            {
+                togglePlacardVisibilityButton.OnActivated += HandleTogglePlacardVisibilityClicked;
+            }
 
             _isSubscribed = true;
         }
@@ -379,6 +577,9 @@ namespace ORBITAL.Journey
             if (returnHubButton != null) returnHubButton.OnActivated -= HandleReturnHubClicked;
             if (audioToggleButton != null) audioToggleButton.OnActivated -= HandleAudioToggleClicked;
             if (earthSurfaceModeButton != null) earthSurfaceModeButton.OnActivated -= HandleEarthSurfaceModeClicked;
+            if (openCreatorDockButton != null) openCreatorDockButton.OnActivated -= HandleOpenCreatorDockClicked;
+            if (openVrSettingsDockButton != null) openVrSettingsDockButton.OnActivated -= HandleOpenVrSettingsDockClicked;
+            if (togglePlacardVisibilityButton != null) togglePlacardVisibilityButton.OnActivated -= HandleTogglePlacardVisibilityClicked;
 
             _isSubscribed = false;
         }
@@ -396,8 +597,130 @@ namespace ORBITAL.Journey
                 nextPlanetButton,
                 returnHubButton,
                 audioToggleButton,
-                earthSurfaceModeButton
+                earthSurfaceModeButton,
+                openCreatorDockButton,
+                openVrSettingsDockButton,
+                togglePlacardVisibilityButton
             };
+        }
+
+        private void PopulateExhibitColumns(OrbitalJourneyDestination destination, ORBITAL.SolarSystem.OrbitalPlanetDefinition planet)
+        {
+            SetTextSafe(diameterValueText, $"Đường kính: {planet.MeanDiameterDisplay}");
+            if (diameterSubText != null)
+            {
+                double ratio = planet.MeanDiameterKm > 0 ? planet.MeanDiameterKm / 12742.0 : 1.0;
+                diameterSubText.text = string.Equals(planet.PlanetId, "earth", StringComparison.OrdinalIgnoreCase)
+                    ? "Hành tinh chuẩn (1.0x)"
+                    : $"{ratio:0.0} lần Trái Đất";
+            }
+
+            SetTextSafe(distanceValueText, $"Khoảng cách:\n{planet.MeanDistanceDisplay}");
+            SetTextSafe(orbitalPeriodValueText, $"Chu kỳ:\n{planet.OrbitalPeriodDisplay}");
+            SetTextSafe(moonsValueText, $"Vệ tinh:\n{GetShortMoonSummary(destination)}");
+
+            if (factCardTexts != null)
+            {
+                string[] facts = planet.InterestingFactsVietnamese;
+                for (int i = 0; i < factCardTexts.Length; i++)
+                {
+                    if (factCardTexts[i] == null) continue;
+                    string fact = (facts != null && i < facts.Length && !string.IsNullOrWhiteSpace(facts[i]))
+                        ? $"• {facts[i]}"
+                        : string.Empty;
+                    factCardTexts[i].text = fact;
+                }
+            }
+        }
+
+        private void UpdatePrevNextPlanetLabels(int orderFromSun)
+        {
+            if (previousPlanetButton != null)
+            {
+                previousPlanetButton.SetLabel("TRƯỚC");
+            }
+            if (nextPlanetButton != null)
+            {
+                nextPlanetButton.SetLabel("TIẾP");
+            }
+        }
+
+        private void UpdateMoonButtonLabel(OrbitalJourneyDestination destination, int viewpointIndex)
+        {
+            if (nextViewpointButton == null) return;
+            if (destination.CompanionMoons != null && destination.CompanionMoons.Length > 0)
+            {
+                string moonName = destination.CompanionMoons[0].MoonNameVietnamese;
+                nextViewpointButton.SetLabel($"VỆ TINH {moonName.ToUpperInvariant()}");
+            }
+            else
+            {
+                nextViewpointButton.SetLabel($"GÓC NHÌN ({viewpointIndex + 1}/3)");
+            }
+        }
+
+        private static string GetShortMoonSummary(OrbitalJourneyDestination destination)
+        {
+            string id = destination.DestinationId != null ? destination.DestinationId.ToLowerInvariant() : string.Empty;
+            switch (id)
+            {
+                case "mercury":
+                case "venus":
+                    return "0 vệ tinh";
+                case "earth":
+                    return "1 vệ tinh (Mặt Trăng)";
+                case "mars":
+                    return "2 vệ tinh (Phobos, Deimos)";
+                case "jupiter":
+                    return "95 vệ tinh";
+                case "saturn":
+                    return "146 vệ tinh";
+                case "uranus":
+                    return "28 vệ tinh";
+                case "neptune":
+                    return "16 vệ tinh";
+                default:
+                    return destination.CompanionMoons.Length > 0
+                        ? $"{destination.CompanionMoons.Length} vệ tinh"
+                        : "Đang cập nhật";
+            }
+        }
+
+        private void HandleTogglePlacardVisibilityClicked()
+        {
+            SetPlacardCollapsed(!_isPlacardCollapsed);
+        }
+
+        private void SetPlacardCollapsed(bool collapsed)
+        {
+            _isPlacardCollapsed = collapsed;
+            if (placardBodyRoot != null)
+            {
+                placardBodyRoot.SetActive(!_isPlacardCollapsed);
+            }
+            if (togglePlacardVisibilityButton != null)
+            {
+                togglePlacardVisibilityButton.SetLabel(_isPlacardCollapsed ? "HIỆN BẢNG" : "ẨN BẢNG");
+                togglePlacardVisibilityButton.SetSelected(_isPlacardCollapsed);
+            }
+        }
+
+        private void HandleOpenCreatorDockClicked()
+        {
+            OnOpenCreatorRequested?.Invoke();
+            OnReturnToHubRequested?.Invoke();
+            var creator = FindFirstObjectByType<ORBITAL.SolarSystem.OrbitalSolarSystemCreatorController>(FindObjectsInactive.Include);
+            creator?.EnterCreatorMode(0);
+        }
+
+        private void HandleOpenVrSettingsDockClicked()
+        {
+            OnOpenVrSettingsRequested?.Invoke();
+            var stereo = ORBITAL.VR.OrbitalDirectStereoVRController.ActiveInstance;
+            if (stereo != null)
+            {
+                stereo.SetCalibrationOpen(!stereo.IsCalibrationOpen);
+            }
         }
 
         private void HandleTopicOverviewClicked() => OnTopicSelected?.Invoke(0);

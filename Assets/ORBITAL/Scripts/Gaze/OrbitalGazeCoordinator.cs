@@ -107,6 +107,7 @@ namespace ORBITAL.Gaze
         public OrbitalDetectedGazeTarget CurrentDetection => _latestDetection;
         public OrbitalGazeTarget CurrentTarget => _dwellController != null ? _dwellController.CurrentTarget : OrbitalGazeTarget.None;
         public float CurrentProgress => _dwellController != null ? _dwellController.NormalizedProgress : 0f;
+        public bool HasTriggeredThisHover => _dwellController != null && _dwellController.HasTriggeredThisHover;
         public bool IsSubscribedToInput => _isSubscribedToInput;
         public bool IsSubscribedToTargetSource => _isSubscribedToTargetSource;
         public bool IsReady => _inputService != null && _targetSource != null && _dwellController != null;

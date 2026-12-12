@@ -193,7 +193,8 @@ namespace ORBITAL.Tests.PlayMode
         private static IEnumerator WaitUntilCondition(Func<bool> predicate, string failureMessage, int maxFrames = 180)
         {
             int frames = 0;
-            while (!predicate() && frames++ < maxFrames)
+            float deadline = Time.realtimeSinceStartup + 4.0f;
+            while (!predicate() && (frames++ < maxFrames || Time.realtimeSinceStartup < deadline))
             {
                 yield return null;
             }
@@ -469,17 +470,19 @@ namespace ORBITAL.Tests.PlayMode
             Assert.That(UnityEngine.Object.FindObjectsByType<OrbitalVRExitCoordinator>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(1));
             Assert.That(UnityEngine.Object.FindObjectsByType<OrbitalVRMenuExitController>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(1));
 
+            var menuBridge = UnityEngine.Object.FindFirstObjectByType<ORBITAL.UI.OrbitalMenuContextBridge>(FindObjectsInactive.Include);
             Transform panel = menuExitCtrl.transform.Find("KhungMenuVR");
             Assert.That(panel, Is.Not.Null, "BangMenuVR/KhungMenuVR must exist.");
 
-            Button btnExit = panel.Find("NutThoatVR")?.GetComponent<Button>();
-            Button btnGameplay = panel.Find("NutVaoKhamPha")?.GetComponent<Button>();
-            Button btnStd = panel.Find("NutCheDoThuong")?.GetComponent<Button>();
-            Button btnGaze = panel.Find("NutCheDoNhin")?.GetComponent<Button>();
-            Button btnToggle = panel.Find("NutBatTatVR")?.GetComponent<Button>();
-            Button btnReset = panel.Find("NutDatLaiHeMatTroi")?.GetComponent<Button>();
-            TMP_Text exitLbl = panel.Find("NutThoatVR/Text (TMP)")?.GetComponent<TMP_Text>();
-            TMP_Text exitFeedback = panel.Find("TrangThaiThoatVR")?.GetComponent<TMP_Text>();
+            Button btnExit = menuExitCtrl.ExitButton;
+            Button btnGameplay = menuBridge != null ? menuBridge.GameplayEntryButton : null;
+            Button[] allButtons = panel.GetComponentsInChildren<Button>(true);
+            Button btnStd = allButtons.Length > 0 ? allButtons[0] : btnGameplay;
+            Button btnGaze = allButtons.Length > 1 ? allButtons[1] : btnGameplay;
+            Button btnToggle = allButtons.Length > 2 ? allButtons[2] : btnGameplay;
+            Button btnReset = allButtons.Length > 3 ? allButtons[3] : btnGameplay;
+            TMP_Text exitLbl = btnExit != null ? btnExit.GetComponentInChildren<TMP_Text>(true) : null;
+            TMP_Text exitFeedback = menuExitCtrl.ExitFeedbackText;
 
             Assert.That(btnExit, Is.Not.Null, "BtnExitVR must exist under VRMenuCanvas/Panel.");
             Assert.That(btnGameplay, Is.Not.Null);

@@ -54,8 +54,8 @@ MonoBehaviour:
     - "\u0110\xE2y l\xE0 h\xE0nh tinh \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c ph\xE1t
       hi\u1EC7n nh\u1EDD t\xEDnh to\xE1n to\xE1n h\u1ECDc tr\u01B0\u1EDBc khi quan
       s\xE1t tr\u1EF1c ti\u1EBFp qua k\xEDnh thi\xEAn v\u0103n n\u0103m 1846."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.417875
+    optionalNarrationClip: {fileID: 8300000, guid: 4f7b5013283487c4cbdcfe6552668f8d, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.44, z: 3.35}
     planetLocalEulerAngles: {x: 0, y: 180, z: 0}
     dioramaScaleMultiplier: 1
@@ -83,8 +83,8 @@ MonoBehaviour:
       c\u1EF1c k\u1EF3 d\u1EEF d\u1ED9i."
     - "Nh\u1EEFng d\u1EA3i m\xE2y b\u0103ng metan tr\u1EAFng cao v\xFAt tr\xF4i d\u1EA1t
       nhanh ch\xF3ng tr\xEAn n\u1EC1n kh\xED quy\u1EC3n xanh \u0111\u1EADm."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.319625
+    optionalNarrationClip: {fileID: 8300000, guid: 666b0dcaf496c2540b12c3092b457ba1, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.4, z: 2.75}
     planetLocalEulerAngles: {x: 6, y: 255, z: 0}
     dioramaScaleMultiplier: 1.08
@@ -112,8 +112,8 @@ MonoBehaviour:
     - "B\xEAn ph\u1EA3i l\xE0 m\xF4 h\xECnh t\xE0u NASA Voyager 2 \u2014 s\u1EE9
       gi\u1EA3 ti\xEAn phong kh\xE1m ph\xE1 c\xE1c h\xE0nh tinh b\u0103ng kh\u1ED5ng
       l\u1ED3."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.345
+    optionalNarrationClip: {fileID: 8300000, guid: a50bbc889c760cf438c50ab41ec511cb, type: 3}
     planetOffsetFromEye: {x: -0.36, y: 0.44, z: 3.36}
     planetLocalEulerAngles: {x: 4, y: 145, z: 0}
     dioramaScaleMultiplier: 0.96

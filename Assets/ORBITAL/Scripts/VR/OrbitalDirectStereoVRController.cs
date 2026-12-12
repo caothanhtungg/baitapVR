@@ -352,6 +352,11 @@ namespace ORBITAL.VR
             ApplyStereoConfiguration();
         }
 
+        public void SetCalibrationOpen(bool open)
+        {
+            _showCalibrationUI = open;
+        }
+
         public void ResetCalibration()
         {
             PlayerPrefs.DeleteKey(PrefKeyWidthRatio);

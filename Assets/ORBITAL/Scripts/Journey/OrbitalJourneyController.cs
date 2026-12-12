@@ -37,8 +37,10 @@ namespace ORBITAL.Journey
     [DisallowMultipleComponent]
     public sealed class OrbitalJourneyController : MonoBehaviour
     {
-        private static readonly Vector3 JourneyHudEyeRelativeOffset = new Vector3(0f, -0.78f, 2.88f);
+        private static readonly Vector3 JourneyHudEyeRelativeOffset = new Vector3(0f, -0.10f, 2.30f);
+        private static readonly Vector3 DioramaExhibitOffset = new Vector3(-0.24f, 0.06f, 0f);
         private static readonly Vector3 DefaultEyePosition = new Vector3(0f, 1.60f, -2.0f);
+        private const string PrefKeyAudioGuide = "ORBITAL.Museum.AudioGuideEnabled";
 
         [Header("Catalog & Existing ORBITAL Subsystems")]
         [SerializeField] private OrbitalSolarSystemJourneyCatalog journeyCatalog;
@@ -79,6 +81,8 @@ namespace ORBITAL.Journey
         private OrbitalSolarSystemHubController _subscribedHubController;
         private OrbitalJourneyHUD _subscribedHud;
         private OrbitalMenuContextBridge _registeredBackBridge;
+        private ORBITAL.UI.VRLazyFollowPanel _journeyHudLazyFollow;
+        private ORBITAL.UI.VRAudioTourController _audioTourController;
 
         private readonly float[] _moonOrbitAnglesDeg = new float[4];
         private string _activeMoonDestinationId = string.Empty;
@@ -92,6 +96,7 @@ namespace ORBITAL.Journey
         private float _cloudExtraSpinAngle;
         private int _lastPhysicalInteractFrame = -1;
         private bool _hasPhysicalInteractTriggered;
+        private bool _isSubtitleNarrationActive;
 
         public OrbitalSolarSystemJourneyCatalog JourneyCatalog => journeyCatalog;
         public OrbitalSolarSystemHubController HubController => hubController;
@@ -213,6 +218,12 @@ namespace ORBITAL.Journey
             earthCloudsRenderer = cloudsRenderer;
             saturnRingRenderer = ringRenderer;
             journeyHud = hud;
+            _journeyHudLazyFollow = journeyHud != null
+                ? journeyHud.GetComponent<ORBITAL.UI.VRLazyFollowPanel>()
+                : null;
+            _audioTourController = journeyHud != null
+                ? (journeyHud.AudioTourController != null ? journeyHud.AudioTourController : journeyHud.GetComponent<ORBITAL.UI.VRAudioTourController>())
+                : null;
             transitionController = transition;
             pooledMoonRenderers = moonPool ?? Array.Empty<MeshRenderer>();
             prebuiltPropSlots = propSlots ?? Array.Empty<OrbitalJourneyPropSlot>();
@@ -335,8 +346,9 @@ namespace ORBITAL.Journey
                 return false;
             }
 
+            ResetNarrationForPlanetSwitch();
             int nextDest = (_currentDestinationIndex + 1) % journeyCatalog.Count;
-            NavigateWithFade(nextDest, 0, skipFade, isInitialEntry: false);
+            NavigateWithFade(nextDest, 0, skipFade, isInitialEntry: false, isPlanetSwitch: true);
             return true;
         }
 
@@ -347,9 +359,32 @@ namespace ORBITAL.Journey
                 return false;
             }
 
+            ResetNarrationForPlanetSwitch();
             int prevDest = (_currentDestinationIndex - 1 + journeyCatalog.Count) % journeyCatalog.Count;
-            NavigateWithFade(prevDest, 0, skipFade, isInitialEntry: false);
+            NavigateWithFade(prevDest, 0, skipFade, isInitialEntry: false, isPlanetSwitch: true);
             return true;
+        }
+
+        private void ResetNarrationForPlanetSwitch()
+        {
+            if (_audioTourController == null && journeyHud != null)
+            {
+                _audioTourController = journeyHud.AudioTourController != null
+                    ? journeyHud.AudioTourController
+                    : journeyHud.GetComponent<ORBITAL.UI.VRAudioTourController>();
+            }
+
+            if (narrationAudioSource != null)
+            {
+                narrationAudioSource.Stop();
+                if (narrationAudioSource.clip != null)
+                {
+                    narrationAudioSource.time = 0f;
+                }
+            }
+
+            _isSubtitleNarrationActive = false;
+            _audioTourController?.ResetForPlanetSwitch(fadeSubtitleSmoothly: true);
         }
 
         public void ReturnToHub(bool skipFade = false)
@@ -372,10 +407,31 @@ namespace ORBITAL.Journey
 
         public void ToggleNarrationPlayback()
         {
+            if (_audioTourController == null && journeyHud != null)
+            {
+                _audioTourController = journeyHud.AudioTourController != null
+                    ? journeyHud.AudioTourController
+                    : journeyHud.GetComponent<ORBITAL.UI.VRAudioTourController>();
+            }
+
+            if (_audioTourController != null)
+            {
+                _audioTourController.TogglePlayPause();
+                _isSubtitleNarrationActive = _audioTourController.IsPlaying;
+                return;
+            }
+
             OrbitalJourneyViewpoint vp = CurrentViewpoint;
-            if (vp == null || vp.OptionalNarrationClip == null || narrationAudioSource == null)
+            if (vp == null)
             {
                 journeyHud?.UpdateAudioState(false, false);
+                return;
+            }
+
+            if (vp.OptionalNarrationClip == null || narrationAudioSource == null)
+            {
+                _isSubtitleNarrationActive = !_isSubtitleNarrationActive;
+                journeyHud?.UpdateAudioState(false, _isSubtitleNarrationActive);
                 return;
             }
 
@@ -429,7 +485,7 @@ namespace ORBITAL.Journey
             return true;
         }
 
-        private void NavigateWithFade(int destIndex, int vpIndex, bool skipFade, bool isInitialEntry)
+        private void NavigateWithFade(int destIndex, int vpIndex, bool skipFade, bool isInitialEntry, bool isPlanetSwitch = false)
         {
             _isTransitionPending = true;
             TransitionCount++;
@@ -442,6 +498,7 @@ namespace ORBITAL.Journey
                     if (isInitialEntry)
                     {
                         _isJourneyActive = true;
+                        _isSubtitleNarrationActive = PlayerPrefs.GetInt(PrefKeyAudioGuide, 1) != 0;
                         JourneyEnterCount++;
                         if (hubController != null)
                         {
@@ -450,7 +507,7 @@ namespace ORBITAL.Journey
                         EnsureJourneyContentVisible(true);
                     }
 
-                    ApplyDestinationAndViewpoint(destIndex, vpIndex, isInitialEntry);
+                    ApplyDestinationAndViewpoint(destIndex, vpIndex, isInitialEntry, isPlanetSwitch);
                 },
                 onCompleted: CompleteTransitionState,
                 skipFade: skipFade);
@@ -524,7 +581,7 @@ namespace ORBITAL.Journey
             }
         }
 
-        private void ApplyDestinationAndViewpoint(int destIndex, int vpIndex, bool emitEnterEvent)
+        private void ApplyDestinationAndViewpoint(int destIndex, int vpIndex, bool emitEnterEvent, bool isPlanetSwitch = false)
         {
             OrbitalJourneyDestination dest = journeyCatalog.GetWrapped(destIndex);
             if (dest == null || dest.PlanetDefinition == null)
@@ -560,7 +617,7 @@ namespace ORBITAL.Journey
             // 1. Frame Diorama relative to observer's current position & horizontal yaw
             if (dioramaRootTransform != null)
             {
-                dioramaRootTransform.position = eyePos + observerYaw * vp.PlanetOffsetFromEye;
+                dioramaRootTransform.position = eyePos + observerYaw * (vp.PlanetOffsetFromEye + DioramaExhibitOffset);
                 if (hasObserver)
                 {
                     dioramaRootTransform.rotation = observerYaw;
@@ -640,12 +697,47 @@ namespace ORBITAL.Journey
             UpdateActiveDestinationProp(dest, vp, eyePos, observerYaw);
 
             // 6. Optional Narration Audio (no error if null, never plays BGM)
+            if (_audioTourController == null && journeyHud != null)
+            {
+                _audioTourController = journeyHud.AudioTourController != null
+                    ? journeyHud.AudioTourController
+                    : journeyHud.GetComponent<ORBITAL.UI.VRAudioTourController>();
+            }
+
             bool hasClip = vp.OptionalNarrationClip != null;
-            bool isPlayingAudio = ApplyOptionalNarrationAudio(vp.OptionalNarrationClip);
+            bool isNarrating;
+            if (_audioTourController != null)
+            {
+                if (narrationAudioSource != null)
+                {
+                    narrationAudioSource.Stop();
+                }
+
+                float segmentSeconds = (hasClip && vp.SubtitleLinesVietnamese.Length > 0)
+                    ? Mathf.Max(1.5f, vp.OptionalNarrationClip.length / vp.SubtitleLinesVietnamese.Length)
+                    : vp.SubtitleSegmentSeconds;
+                var track = ORBITAL.UI.SubtitleTrackData.FromLines(
+                    vp.SubtitleLinesVietnamese,
+                    segmentSeconds);
+                bool audioGuideEnabled = PlayerPrefs.GetInt(PrefKeyAudioGuide, 1) != 0;
+                bool autoPlay = !isPlanetSwitch && audioGuideEnabled && (hasClip || _isSubtitleNarrationActive);
+                _audioTourController.LoadPlanetNarration(vp.OptionalNarrationClip, track, autoPlay);
+                isNarrating = _audioTourController.IsPlaying;
+            }
+            else
+            {
+                bool isPlayingAudio = ApplyOptionalNarrationAudio(vp.OptionalNarrationClip);
+                isNarrating = hasClip ? isPlayingAudio : _isSubtitleNarrationActive;
+            }
 
             // 7. Update World Space HUD
             if (journeyHud != null)
             {
+                if (_journeyHudLazyFollow == null)
+                {
+                    _journeyHudLazyFollow = journeyHud.GetComponent<ORBITAL.UI.VRLazyFollowPanel>();
+                }
+
                 if (hasObserver)
                 {
                     ORBITAL.SolarSystem.OrbitalObserverFrame.PlaceRelativeToObserver(
@@ -654,6 +746,7 @@ namespace ORBITAL.Journey
                         observerYaw,
                         JourneyHudEyeRelativeOffset,
                         pitchTowardEye: true);
+                    _journeyHudLazyFollow?.SyncToCurrentPose();
                 }
 
                 journeyHud.ShowViewpoint(
@@ -663,7 +756,7 @@ namespace ORBITAL.Journey
                     vp,
                     _currentViewpointIndex,
                     hasClip,
-                    isPlayingAudio);
+                    isNarrating);
             }
 
             if (emitEnterEvent)
@@ -971,16 +1064,19 @@ namespace ORBITAL.Journey
             }
 
             // Subtitle timer (zero allocation; updates TMP text strictly when index advances)
-            string[] lines = vp.SubtitleLinesVietnamese;
-            if (lines.Length > 1 && journeyHud != null)
+            if (_audioTourController == null)
             {
-                _subtitleElapsed += unscaledDt;
-                float segmentDuration = vp.SubtitleSegmentSeconds;
-                if (_subtitleElapsed >= segmentDuration)
+                string[] lines = vp.SubtitleLinesVietnamese;
+                if (lines.Length > 1 && journeyHud != null)
                 {
-                    _subtitleElapsed -= segmentDuration;
-                    _currentSubtitleIndex = (_currentSubtitleIndex + 1) % lines.Length;
-                    journeyHud.SetSubtitleLine(lines[_currentSubtitleIndex]);
+                    _subtitleElapsed += unscaledDt;
+                    float segmentDuration = vp.SubtitleSegmentSeconds;
+                    if (_subtitleElapsed >= segmentDuration)
+                    {
+                        _subtitleElapsed -= segmentDuration;
+                        _currentSubtitleIndex = (_currentSubtitleIndex + 1) % lines.Length;
+                        journeyHud.SetSubtitleLine(lines[_currentSubtitleIndex]);
+                    }
                 }
             }
         }
@@ -1006,6 +1102,7 @@ namespace ORBITAL.Journey
 
         private void StopNarrationAudio()
         {
+            _audioTourController?.StopAndReset();
             if (narrationAudioSource != null)
             {
                 narrationAudioSource.Stop();
@@ -1015,7 +1112,7 @@ namespace ORBITAL.Journey
 
         private void PlayOptionalUiSfx()
         {
-            if (uiSfxSource != null && transitionSfxClip != null && Application.isPlaying)
+            if (uiSfxSource != null && uiSfxSource.isActiveAndEnabled && transitionSfxClip != null && Application.isPlaying)
             {
                 uiSfxSource.PlayOneShot(transitionSfxClip, 0.35f);
             }
@@ -1090,6 +1187,17 @@ namespace ORBITAL.Journey
             if (journeyHud == null && journeyContentRoot != null)
             {
                 journeyHud = journeyContentRoot.GetComponentInChildren<OrbitalJourneyHUD>(true);
+            }
+
+            if (_journeyHudLazyFollow == null && journeyHud != null)
+            {
+                _journeyHudLazyFollow = journeyHud.GetComponent<ORBITAL.UI.VRLazyFollowPanel>();
+            }
+            if (_audioTourController == null && journeyHud != null)
+            {
+                _audioTourController = journeyHud.AudioTourController != null
+                    ? journeyHud.AudioTourController
+                    : journeyHud.GetComponent<ORBITAL.UI.VRAudioTourController>();
             }
 
             if (transitionController == null)

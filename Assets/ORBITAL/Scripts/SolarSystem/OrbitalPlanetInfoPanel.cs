@@ -49,9 +49,21 @@ namespace ORBITAL.SolarSystem
         private OrbitalGazeActionButton _subscribedEarthSurfaceInteractable;
         private Button _subscribedEarthSurfaceButton;
         private bool _isEarthSurfaceNightMap;
+        private ORBITAL.UI.VRUIAnimator _panelAnimator;
 
         public OrbitalPlanetDefinition CurrentDefinition { get; private set; }
-        public bool IsOpen => panelRoot != null ? panelRoot.activeSelf : gameObject.activeSelf;
+        public bool IsOpen
+        {
+            get
+            {
+                ResolveAnimator();
+                if (_panelAnimator != null && Application.isPlaying)
+                {
+                    return _panelAnimator.IsVisible;
+                }
+                return panelRoot != null ? panelRoot.activeSelf : gameObject.activeSelf;
+            }
+        }
 
         public TMP_Text VietnameseNameText => vietnameseNameText;
         public TMP_Text InternationalNameText => internationalNameText;
@@ -270,9 +282,34 @@ namespace ORBITAL.SolarSystem
         private void SetPanelVisible(bool visible)
         {
             GameObject target = panelRoot != null ? panelRoot : gameObject;
-            if (target != null && target.activeSelf != visible)
+            if (target == null)
+            {
+                return;
+            }
+
+            ResolveAnimator();
+            if (_panelAnimator != null && Application.isPlaying)
+            {
+                if (visible) _panelAnimator.ShowPanel();
+                else _panelAnimator.HidePanel();
+                return;
+            }
+
+            if (target.activeSelf != visible)
             {
                 target.SetActive(visible);
+            }
+        }
+
+        private void ResolveAnimator()
+        {
+            if (_panelAnimator == null)
+            {
+                GameObject target = panelRoot != null ? panelRoot : gameObject;
+                if (target != null)
+                {
+                    _panelAnimator = target.GetComponent<ORBITAL.UI.VRUIAnimator>();
+                }
             }
         }
 

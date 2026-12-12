@@ -27,8 +27,8 @@ namespace ORBITAL.UI
         [SerializeField] private bool snapMenuInFrontOfObserver;
         [SerializeField] private Transform observerRigTransform;
 
-        private static readonly Vector3 DefaultMenuPosition = new Vector3(0f, 2.05f, 1.80f);
-        private static readonly Vector3 MenuEyeRelativeOffset = new Vector3(0f, 0.45f, 3.80f);
+        private static readonly Vector3 DefaultMenuPosition = new Vector3(0f, 1.65f, 0.50f);
+        private static readonly Vector3 MenuEyeRelativeOffset = new Vector3(0f, 0.05f, 2.50f);
 
         public void SetObserverAnchoring(bool snapEnabled, Transform rig)
         {

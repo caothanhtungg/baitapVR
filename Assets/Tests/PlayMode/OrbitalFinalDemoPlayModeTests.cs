@@ -136,7 +136,8 @@ namespace ORBITAL.Tests.PlayMode
             {
                 TMP_Text label = buttons[i].GetComponentInChildren<TMP_Text>(true);
                 if (label == null) continue;
-                if (label.text.IndexOf("VÀO KHÁM PHÁ", StringComparison.OrdinalIgnoreCase) >= 0) explore = buttons[i];
+                if (label.text.IndexOf("BƯỚC VÀO HÀNH TRÌNH VR", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    label.text.IndexOf("VÀO KHÁM PHÁ", StringComparison.OrdinalIgnoreCase) >= 0) explore = buttons[i];
                 else if (label.text.IndexOf("ĐẶT LẠI VẬT THỂ", StringComparison.OrdinalIgnoreCase) >= 0) reset = buttons[i];
                 else if (label.text.IndexOf("THOÁT VR", StringComparison.OrdinalIgnoreCase) >= 0) exitVr = buttons[i];
             }
@@ -295,7 +296,11 @@ namespace ORBITAL.Tests.PlayMode
             yield return WaitUntilCondition(() => journeyCtrl.IsJourneyActive && !journeyCtrl.IsTransitioning, 3.0f);
             Assert.That(journeyCtrl.CurrentDestination.DestinationId, Is.EqualTo("earth"));
             Assert.That(journeyCtrl.CurrentViewpointIndex, Is.EqualTo(0));
-            Assert.That(journeyCtrl.JourneyHud.AudioToggleButton.LabelText.text, Is.EqualTo("Phụ đề bật"));
+            Assert.That(journeyCtrl.JourneyHud.AudioTourController, Is.Not.Null);
+            string expectedAudioLabel = journeyCtrl.JourneyHud.AudioTourController.IsPlaying
+                ? VRAudioTourController.PlayingLabel
+                : VRAudioTourController.IdleLabel;
+            Assert.That(journeyCtrl.JourneyHud.AudioToggleButton.LabelText.text, Is.EqualTo(expectedAudioLabel));
 
             // Viewpoint step Next -> Mars -> Saturn
             yield return new WaitForSecondsRealtime(0.20f);
@@ -340,28 +345,29 @@ namespace ORBITAL.Tests.PlayMode
             Assert.That(creatorCtrl.IsCreatorActive, Is.True);
 
             float defaultEarthRadius = orbitCtrl.GetPlanetEffectiveRadiusMeters(2);
-            AimCameraAt(creatorPanel.RadiusPlusButton.transform.position);
+            AimCameraAt(creatorPanel.RadiusTickButtons[2].transform.position);
             detector.DetectOnce(); yield return null;
             Press(gamepad.buttonSouth); yield return null; Release(gamepad.buttonSouth); yield return null;
             Assert.That(orbitCtrl.GetPlanetEffectiveRadiusMeters(2), Is.GreaterThan(defaultEarthRadius));
 
             yield return new WaitForSecondsRealtime(0.18f);
-            AimCameraAt(creatorPanel.InclinationPlusButton.transform.position);
+            AimCameraAt(creatorPanel.SpeedTickButtons[0].transform.position);
             detector.DetectOnce(); yield return null;
             Press(gamepad.buttonSouth); yield return null; Release(gamepad.buttonSouth); yield return null;
-            Assert.That(orbitCtrl.GetPlanetInclinationDegrees(2), Is.EqualTo(3f).Within(0.01f));
+            Assert.That(orbitCtrl.GetPlanetOrbitSpeedMultiplier(2), Is.EqualTo(0.5f).Within(0.01f));
+            Assert.That(orbitCtrl.GetPlanetSpinSpeedMultiplier(2), Is.EqualTo(0.5f).Within(0.01f));
 
             yield return new WaitForSecondsRealtime(0.18f);
-            AimCameraAt(creatorPanel.OrbitSpeedMinusButton.transform.position);
+            AimCameraAt(creatorPanel.ScaleTickButtons[2].transform.position);
             detector.DetectOnce(); yield return null;
             Press(gamepad.buttonSouth); yield return null; Release(gamepad.buttonSouth); yield return null;
-            Assert.That(orbitCtrl.GetPlanetOrbitSpeedMultiplier(2), Is.EqualTo(0.75f).Within(0.01f));
+            Assert.That(orbitCtrl.GetPlanetVisualScaleMultiplier(2), Is.EqualTo(1.6f).Within(0.01f));
 
             yield return new WaitForSecondsRealtime(0.18f);
-            AimCameraAt(creatorPanel.SpinSpeedPlusButton.transform.position);
+            AimCameraAt(creatorPanel.AddPlanetButton.transform.position);
             detector.DetectOnce(); yield return null;
             Press(gamepad.buttonSouth); yield return null; Release(gamepad.buttonSouth); yield return null;
-            Assert.That(orbitCtrl.GetPlanetSpinSpeedMultiplier(2), Is.EqualTo(1.25f).Within(0.01f));
+            Assert.That(orbitCtrl.CustomPlanetCount, Is.EqualTo(1));
 
             // Return to Hub via Xbox B
             Press(gamepad.buttonEast); yield return null; Release(gamepad.buttonEast); yield return null;
@@ -376,6 +382,7 @@ namespace ORBITAL.Tests.PlayMode
             yield return null;
             Assert.That(orbitCtrl.GetPlanetDesiredRadiusMultiplier(2), Is.EqualTo(1f).Within(0.001f));
             Assert.That(orbitCtrl.GetPlanetInclinationDegrees(2), Is.EqualTo(0f).Within(0.001f));
+            Assert.That(orbitCtrl.CustomPlanetCount, Is.EqualTo(0));
 
             ExecuteEvents.Execute<ISubmitHandler>(btnExitVr.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
             yield return WaitUntilCondition(() => SceneManager.GetActiveScene().name == OrbitalVRExitCoordinator.PreFlightSceneName, 5.0f);

@@ -65,8 +65,8 @@ MonoBehaviour:
       \u0111\u1EA5t \u0111\xE1 th\u1EE9 t\u01B0 t\xEDnh t\u1EEB M\u1EB7t Tr\u1EDDi."
     - "Hai v\u1EC7 tinh t\u1EF1 nhi\xEAn nh\u1ECF b\xE9 c\u1EE7a Sao H\u1ECFa l\xE0
       Phobos v\xE0 Deimos c\xF3 h\xECnh d\xE1ng gi\u1ED1ng ti\u1EC3u h\xE0nh tinh."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.40525
+    optionalNarrationClip: {fileID: 8300000, guid: 690684359b05ccd4bbd79869399d3cb3, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.44, z: 3.35}
     planetLocalEulerAngles: {x: 0, y: 175, z: 0}
     dioramaScaleMultiplier: 1
@@ -91,8 +91,8 @@ MonoBehaviour:
       Tr\xE1i \u0110\u1EA5t: kho\u1EA3ng 24 gi\u1EDD 37 ph\xFAt (24,6 gi\u1EDD)."
     - "Do tr\u1EE5c nghi\xEAng 25,2\xB0, Sao H\u1ECFa c\u0169ng tr\u1EA3i qua b\u1ED1n
       m\xF9a c\xF9ng hai ch\u1ECFm b\u0103ng \u1EDF hai c\u1EF1c."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.690375
+    optionalNarrationClip: {fileID: 8300000, guid: 4b764f4e86d645c46be951e6b6f5fa9b, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.4, z: 2.74}
     planetLocalEulerAngles: {x: 10, y: 250, z: 0}
     dioramaScaleMultiplier: 1.08
@@ -120,8 +120,8 @@ MonoBehaviour:
     - "Nh\u1EEFng ph\xE1t hi\u1EC7n \u0111\u1ECBa ch\u1EA5t gi\xFAp c\xE1c nh\xE0
       khoa h\u1ECDc t\xECm hi\u1EC3u xem Sao H\u1ECFa t\u1EEBng h\u1ED7 tr\u1EE3
       s\u1EF1 s\u1ED1ng vi sinh hay kh\xF4ng."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.505875
+    optionalNarrationClip: {fileID: 8300000, guid: 7596b94f3965c0c4e85dda24b2be2ed8, type: 3}
     planetOffsetFromEye: {x: -0.34, y: 0.44, z: 3.34}
     planetLocalEulerAngles: {x: 6, y: 120, z: 0}
     dioramaScaleMultiplier: 0.96

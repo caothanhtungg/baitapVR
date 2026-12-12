@@ -180,7 +180,8 @@ namespace ORBITAL.Tests.PlayMode
                     continue;
                 }
 
-                if (label.text.IndexOf("VÀO KHÁM PHÁ", StringComparison.OrdinalIgnoreCase) >= 0)
+                if (label.text.IndexOf("BƯỚC VÀO HÀNH TRÌNH VR", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    label.text.IndexOf("VÀO KHÁM PHÁ", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     explore = buttons[i];
                 }

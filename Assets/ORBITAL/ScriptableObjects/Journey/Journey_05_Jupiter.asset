@@ -76,8 +76,8 @@ MonoBehaviour:
       c\xE1c h\xE0nh tinh."
     - "T\u1ED1c \u0111\u1ED9 t\u1EF1 quay nhanh k\xE9o d\xE3n c\xE1c t\u1EA7ng m\xE2y
       amoniac th\xE0nh nh\u1EEFng d\u1EA3i m\xE0u s\u1ECDc \u0111\u1EB7c tr\u01B0ng."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 5.316
+    optionalNarrationClip: {fileID: 8300000, guid: 137d0cd838904554588d7ecbefb4f3b2, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.45, z: 3.45}
     planetLocalEulerAngles: {x: 0, y: 180, z: 0}
     dioramaScaleMultiplier: 1
@@ -103,8 +103,8 @@ MonoBehaviour:
       \u0110\u1ECF L\u1EDBn \u1EDF b\xE1n c\u1EA7u nam Sao M\u1ED9c."
     - "Kh\xED quy\u1EC3n Sao M\u1ED9c kh\xF4ng c\xF3 b\u1EC1 m\u1EB7t \u0111\u1EA5t
       \u0111\xE1 r\u1EAFn b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 l\xE0m b\xE3o tan nhanh."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 4.834
+    optionalNarrationClip: {fileID: 8300000, guid: 494810c8f6f0d25488b6df0b92636bcb, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.42, z: 2.86}
     planetLocalEulerAngles: {x: 4, y: 225, z: 0}
     dioramaScaleMultiplier: 1.06
@@ -131,8 +131,8 @@ MonoBehaviour:
     - "\u0110\u1EA1i d\u01B0\u01A1ng n\u01B0\u1EDBc m\u1EB7n d\u01B0\u1EDBi v\u1ECF
       b\u0103ng Europa l\xE0 m\u1ED9t trong nh\u1EEFng m\u1EE5c ti\xEAu h\xE0ng \u0111\u1EA7u
       t\xECm ki\u1EBFm m\xF4i tr\u01B0\u1EDDng s\u1ED1ng."
-    subtitleSegmentSeconds: 5.5
-    optionalNarrationClip: {fileID: 0}
+    subtitleSegmentSeconds: 6.07975
+    optionalNarrationClip: {fileID: 8300000, guid: aabb3b4a56c80bc42b04db3858c69336, type: 3}
     planetOffsetFromEye: {x: 0, y: 0.45, z: 3.55}
     planetLocalEulerAngles: {x: 0, y: 145, z: 0}
     dioramaScaleMultiplier: 0.96

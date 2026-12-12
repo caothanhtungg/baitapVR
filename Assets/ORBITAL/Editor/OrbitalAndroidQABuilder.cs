@@ -39,6 +39,8 @@ namespace ORBITAL.Editor
         public const string Nhom4_47Inch_MaxHd_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_47INCH_MAXHD_QA_2026-12-10_BuildSummary.txt";
         public const string Nhom4_SharpVr_QaApkOutputPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_VR_SHARP_2026-12-10.apk";
         public const string Nhom4_SharpVr_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_VR_SHARP_2026-12-10_BuildSummary.txt";
+        public const string Nhom4_Museum_QaApkOutputPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_VR_MUSEUM_2026-12-13.apk";
+        public const string Nhom4_Museum_QaBuildSummaryPath = "D:/Unity/Builds/ORBITAL/ORBITAL_NHOM4_VR_MUSEUM_2026-12-13_BuildSummary.txt";
 
         [MenuItem("ORBITAL/Build/Build Android Development QA APK")]
         public static void BuildDevelopmentQaFromMenu()
@@ -307,6 +309,45 @@ namespace ORBITAL.Editor
             };
             EditorApplication.update += runOnce;
             EditorApplication.QueuePlayerLoopUpdate();
+        }
+
+        public static void BuildNhom4_SharpVr_QaCommandLine()
+        {
+            RunDevelopmentQaBuild(Nhom4_SharpVr_QaApkOutputPath, Nhom4_SharpVr_QaBuildSummaryPath);
+        }
+
+        [MenuItem("ORBITAL/Build/Build NHOM4 VR Museum QA APK")]
+        public static void BuildNhom4_Museum_QaFromMenu()
+        {
+            string outDir = Path.GetDirectoryName(Nhom4_Museum_QaApkOutputPath);
+            if (!string.IsNullOrEmpty(outDir))
+            {
+                Directory.CreateDirectory(outDir);
+            }
+
+            if (File.Exists(Nhom4_Museum_QaBuildSummaryPath))
+            {
+                File.Delete(Nhom4_Museum_QaBuildSummaryPath);
+            }
+
+            Debug.Log("[ORBITAL Build] Scheduled NHOM4 VR Museum Android QA APK build...");
+            EditorApplication.CallbackFunction runOnce = null;
+            runOnce = () =>
+            {
+                EditorApplication.update -= runOnce;
+                RunDevelopmentQaBuild(Nhom4_Museum_QaApkOutputPath, Nhom4_Museum_QaBuildSummaryPath);
+            };
+            EditorApplication.update += runOnce;
+            EditorApplication.QueuePlayerLoopUpdate();
+        }
+
+        public static void BuildNhom4_Museum_QaCommandLine()
+        {
+            BuildSummary summary = RunDevelopmentQaBuild(Nhom4_Museum_QaApkOutputPath, Nhom4_Museum_QaBuildSummaryPath);
+            if (summary.result != BuildResult.Succeeded)
+            {
+                throw new InvalidOperationException($"Museum QA build failed with result: {summary.result} (errors={summary.totalErrors}).");
+            }
         }
 
         public static BuildSummary RunDevelopmentQaBuild(string targetApkPath = null, string targetSummaryPath = null)
